@@ -1,0 +1,10 @@
+# upstream clone (tracked by commit hash in DEVIATIONS.md, not vendored)
+mars/
+# data, embeddings, run outputs, downloaded paper
+assets/
+paper/
+# raw job logs (can be large; derived tables are committed instead)
+logs/*
+!logs/.gitkeep
+__pycache__/
+*.pyc
