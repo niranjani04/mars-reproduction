@@ -1,0 +1,32 @@
+[
+  {
+    "dataset": "chestmnist",
+    "seconds": 1212.3354365825653,
+    "npz_bytes": 3889293042,
+    "split_counts": {
+      "train": 78468,
+      "val": 11219,
+      "test": 22433
+    }
+  },
+  {
+    "dataset": "pneumoniamnist",
+    "seconds": 153.6724727153778,
+    "npz_bytes": 214384716,
+    "split_counts": {
+      "train": 4708,
+      "val": 524,
+      "test": 624
+    }
+  },
+  {
+    "dataset": "dermamnist",
+    "seconds": 389.253545999527,
+    "npz_bytes": 1091112502,
+    "split_counts": {
+      "train": 7007,
+      "val": 1003,
+      "test": 2005
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "dataset": "chestmnist",
+  "backbone": "vit_s16",
+  "n_images": 4096,
+  "batch_size": 512,
+  "num_workers": 0,
+  "device": "NVIDIA RTX 5000 Ada Generation",
+  "download_and_load_seconds": 46.305304527282715,
+  "extract_seconds": 10.416466474533081,
+  "images_per_second": 393.22355714523655,
+  "feature_shape": [
+    4096,
+    12,
+    384
+  ],
+  "full_split_counts": {
+    "train": 78468,
+    "val": 11219,
+    "test": 22433
+  },
+  "full_total_images": 112120,
+  "extrapolated_full_extract_seconds_per_cache": 285.13042507926
+}
