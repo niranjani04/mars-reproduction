@@ -1,0 +1,1 @@
+{"dataset":"chestmnist","backbone":"vit_s16","cache":"postnorm","exit_code":0,"wall_seconds":7832,"bytes":2067045088,"job":"287280","node":"gpu-node","start":1794237703,"end":1794245535,"log":"$HOME/mars-repro/logs/extract_chestmnist_vit_s16_postnorm_287280.log"}

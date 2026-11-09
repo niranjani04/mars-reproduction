@@ -1,0 +1,1 @@
+{"dataset":"dermamnist","backbone":"vit_s16","cache":"postnorm","exit_code":0,"wall_seconds":1368,"bytes":184637308,"job":"287280","node":"gpu-node","start":1794240678,"end":1794242046,"log":"$HOME/mars-repro/logs/extract_dermamnist_vit_s16_postnorm_287280.log"}
