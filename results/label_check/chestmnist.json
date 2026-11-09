@@ -1,0 +1,132 @@
+{
+  "source_npz": "$MARS_ASSETS/data/medmnist/chestmnist_224.npz",
+  "prenorm/train": {
+    "n": 78468,
+    "true_label_shape": [
+      78468,
+      14
+    ],
+    "cached_equals_flattened_prefix": true,
+    "cached_values": [
+      0,
+      1
+    ],
+    "num_classes_derived_by_upstream": 2,
+    "cached_fraction_ones": 0.05031350359382169,
+    "true_any_finding_rate": 0.459588622113473,
+    "agreement_cached_vs_any_finding": 0.5350333894071468,
+    "phi_cached_vs_any_finding": -0.006019537708705028
+  },
+  "prenorm/val": {
+    "n": 11219,
+    "true_label_shape": [
+      11219,
+      14
+    ],
+    "cached_equals_flattened_prefix": true,
+    "cached_values": [
+      0,
+      1
+    ],
+    "num_classes_derived_by_upstream": 2,
+    "cached_fraction_ones": 0.048489170157768074,
+    "true_any_finding_rate": 0.4581513503877351,
+    "agreement_cached_vs_any_finding": 0.5386398074694715,
+    "phi_cached_vs_any_finding": 0.003969142316787956
+  },
+  "prenorm/test": {
+    "n": 22433,
+    "true_label_shape": [
+      22433,
+      14
+    ],
+    "cached_equals_flattened_prefix": true,
+    "cached_values": [
+      0,
+      1
+    ],
+    "num_classes_derived_by_upstream": 2,
+    "cached_fraction_ones": 0.05318058217804128,
+    "true_any_finding_rate": 0.46828333259038024,
+    "agreement_cached_vs_any_finding": 0.527660143538537,
+    "phi_cached_vs_any_finding": -0.003050359856019518
+  },
+  "postnorm/train": {
+    "n": 78468,
+    "true_label_shape": [
+      78468,
+      14
+    ],
+    "cached_equals_flattened_prefix": true,
+    "cached_values": [
+      0,
+      1
+    ],
+    "num_classes_derived_by_upstream": 2,
+    "cached_fraction_ones": 0.05031350359382169,
+    "true_any_finding_rate": 0.459588622113473,
+    "agreement_cached_vs_any_finding": 0.5350333894071468,
+    "phi_cached_vs_any_finding": -0.006019537708705028
+  },
+  "postnorm/val": {
+    "n": 11219,
+    "true_label_shape": [
+      11219,
+      14
+    ],
+    "cached_equals_flattened_prefix": true,
+    "cached_values": [
+      0,
+      1
+    ],
+    "num_classes_derived_by_upstream": 2,
+    "cached_fraction_ones": 0.048489170157768074,
+    "true_any_finding_rate": 0.4581513503877351,
+    "agreement_cached_vs_any_finding": 0.5386398074694715,
+    "phi_cached_vs_any_finding": 0.003969142316787956
+  },
+  "postnorm/test": {
+    "n": 22433,
+    "true_label_shape": [
+      22433,
+      14
+    ],
+    "cached_equals_flattened_prefix": true,
+    "cached_values": [
+      0,
+      1
+    ],
+    "num_classes_derived_by_upstream": 2,
+    "cached_fraction_ones": 0.05318058217804128,
+    "true_any_finding_rate": 0.46828333259038024,
+    "agreement_cached_vs_any_finding": 0.527660143538537,
+    "phi_cached_vs_any_finding": -0.003050359856019518
+  },
+  "mahalanobis_pp_train_postnorm": {
+    "layer": 11,
+    "cached_labels": {
+      "classes": [
+        0,
+        1
+      ],
+      "class_counts": [
+        74520,
+        3948
+      ],
+      "euclidean_between_means": 0.005590574350208044,
+      "mahalanobis_between_means": 0.324975209493504
+    },
+    "true_any_finding_labels": {
+      "classes": [
+        0,
+        1
+      ],
+      "class_counts": [
+        42405,
+        36063
+      ],
+      "euclidean_between_means": 0.05235516279935837,
+      "mahalanobis_between_means": 0.872520612480807
+    }
+  }
+}

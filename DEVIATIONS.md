@@ -28,6 +28,10 @@ Format: date — what — why — impact.
 - 2026-11-09 — `--output_path` set to `$ASSETS/output/<cache>` (prenorm / postnorm) instead of one `./assets/output`. — Upstream result and AE-checkpoint paths encode backbone, train dataset, method, layer and seed but not the cache, `--normalize` or `--exclude_classes` (`main.py:202-214`, `src/project.py:44-46`); one shared output dir would make a later pre/post grid overwrite results and silently reuse the wrong AE checkpoint (`--load_projection` is on by default). — None on this week's runs.
 - 2026-11-09 — Second baseline tier runs as `pca_residual msp odin ocsvm` (ocsvm moved last). — RBF OCSVM on 78,468 chest training vectors is the slowest baseline; putting it last keeps it from blocking the others. — Order only.
 
+## Pre-Thursday checks (job 287729, existing caches only)
+- 2026-11-09 — MaRS (pre-norm) and AE (post-norm) on dermatoscopy were extended to seeds 0–9. The main results table still aggregates seeds 0–2 only (`collect_results.py --seeds`, default `0 1 2`), matching the paper's three-run protocol. Seeds 3–9 feed only `results/seed_analysis/`. The paper reports a 3-run mean with no seeds and no std (p.5; Table 1 caption).
+- 2026-11-09 — The ChestMNIST label mechanism is confirmed (`results/label_check/chestmnist.json`). In every split of both caches the cached label vector equals the first N entries of the flattened [N,14] label matrix. Upstream therefore derives `num_classes = 2`.
+
 ## Reporting
 - 2026-11-09 — `report/progress_report.pdf` is built by `report/build_pdf.py` with `uv run --with reportlab`, a temporary overlay that leaves `uv.lock` and the project environment unchanged. Every number in it is read from `results/*.csv` and `results/*/*.json`. — reportlab is not an upstream dependency. — None on results.
 

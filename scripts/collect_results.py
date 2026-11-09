@@ -177,12 +177,15 @@ def main() -> None:
     p.add_argument("--expected", default="default", choices=sorted(EXPECTED))
     p.add_argument("--backbone", default="vit_s16")
     p.add_argument("--layer", type=int, default=11)
+    p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2],
+                   help="seeds aggregated in the main table (paper protocol: three runs); runs.csv keeps all")
     args = p.parse_args()
 
     results_dir = Path(args.results_dir)
     runs = load_runs(Path(args.output_root))
     paper = load_paper(results_dir / "paper_numbers.csv")
-    rows = aggregate(runs, paper, EXPECTED[args.expected], args.backbone, args.layer)
+    main_runs = [r for r in runs if r["seed"] in set(args.seeds)]
+    rows = aggregate(main_runs, paper, EXPECTED[args.expected], args.backbone, args.layer)
     extraction = sorted(
         (json.loads(f.read_text()) for f in (results_dir / "extraction").glob("*.json")),
         key=lambda e: (e["dataset"], e["cache"]),
