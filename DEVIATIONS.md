@@ -28,6 +28,9 @@ Format: date — what — why — impact.
 - 2026-11-09 — `--output_path` set to `$ASSETS/output/<cache>` (prenorm / postnorm) instead of one `./assets/output`. — Upstream result and AE-checkpoint paths encode backbone, train dataset, method, layer and seed but not the cache, `--normalize` or `--exclude_classes` (`main.py:202-214`, `src/project.py:44-46`); one shared output dir would make a later pre/post grid overwrite results and silently reuse the wrong AE checkpoint (`--load_projection` is on by default). — None on this week's runs.
 - 2026-11-09 — Second baseline tier runs as `pca_residual msp odin ocsvm` (ocsvm moved last). — RBF OCSVM on 78,468 chest training vectors is the slowest baseline; putting it last keeps it from blocking the others. — Order only.
 
+## Reporting
+- 2026-11-09 — `report/progress_report.pdf` is built by `report/build_pdf.py` with `uv run --with reportlab`, a temporary overlay that leaves `uv.lock` and the project environment unchanged. Every number in it is read from `results/*.csv` and `results/*/*.json`. — reportlab is not an upstream dependency. — None on results.
+
 ## Code findings (README vs source; no code changed)
 - `src/data/dataset.py:101` flattens labels with `ds.labels.reshape(-1,)`. chestmnist is multi-label (labels shape [N,14]); medmnist `__getitem__` then returns `labels[index]` of the flattened array, i.e. the 0/1 value of disease `index % 14` of image `index // 14`. Cached chestmnist labels are therefore not per-image labels. Label-free methods (mars, ae, knn, pca_residual, ocsvm) are unaffected; label-using methods (mahalanobis, msp, odin, vim) on the chest benchmark train on these labels. Reproduced as-is (upstream behaviour); to be discussed in the report.
 - OOD set for chest X-ray is the pneumoniamnist **train** split (4,708 images), not test (`src/data/utils.py:171-175`). The README does not say this; the paper does (p.5, Datasets).
