@@ -15,6 +15,23 @@ Format: date — what — why — impact.
 ## Throughput check (Step 2)
 - 2026-11-09 — `create_db.py` has no subset/limit flag. Throughput measured with `scripts/throughput_check.py`, which imports upstream's `load_backbone` and `incremental_extract_cls_tokens_norm` and builds the MedMNIST dataset with upstream's exact arguments (size=224, as_rgb, timm eval transform, batch 512, num_workers 0), restricted to the first N train images. Upstream code unmodified. — Needed a subset to estimate runtime. — Scratch cache only; not used for results.
 
+## Extraction (Step 3)
+- 2026-11-09 — All six extractions run in one Slurm job (`scripts/slurm/extract_all.sbatch`), three concurrent lanes on one GPU: chest pre-norm | chest post-norm | the four small caches in sequence. Commands are the README's `create_db.py` calls with absolute paths. The job refuses to extract if the Step 2 throughput extrapolates to > 2 h for all six caches run back to back (user's rule); then it leaves `results/extraction/GATE_STOPPED_<job>.txt`. — Unattended run while the user is away. — None on results.
+
+## Benchmarks (Step 4)
+- 2026-11-09 — Seeds 0, 1, 2. — Paper says "three runs" but gives no seeds; `main.py` default is 2342342. — Seed-dependent methods (mars, ae, msp, odin, vim) may differ from the paper's seeds; knn, mahalanobis, pca_residual, ocsvm do not use the seed, so their 3 runs are identical by construction.
+- 2026-11-09 — `--output_path` set to `$ASSETS/output/<cache>` (prenorm / postnorm) instead of one `./assets/output`. — Upstream result and AE-checkpoint paths encode backbone, train dataset, method, layer and seed but not the cache, `--normalize` or `--exclude_classes` (`main.py:202-214`, `src/project.py:44-46`); one shared output dir would make a later pre/post grid overwrite results and silently reuse the wrong AE checkpoint (`--load_projection` is on by default). — None on this week's runs.
+- 2026-11-09 — Second baseline tier runs as `pca_residual msp odin ocsvm` (ocsvm moved last). — RBF OCSVM on 78,468 chest training vectors is the slowest baseline; putting it last keeps it from blocking the others. — Order only.
+
+## Code findings (README vs source; no code changed)
+- `src/data/dataset.py:101` flattens labels with `ds.labels.reshape(-1,)`. chestmnist is multi-label (labels shape [N,14]); medmnist `__getitem__` then returns `labels[index]` of the flattened array, i.e. the 0/1 value of disease `index % 14` of image `index // 14`. Cached chestmnist labels are therefore not per-image labels. Label-free methods (mars, ae, knn, pca_residual, ocsvm) are unaffected; label-using methods (mahalanobis, msp, odin, vim) on the chest benchmark train on these labels. Reproduced as-is (upstream behaviour); to be discussed in the report.
+- OOD set for chest X-ray is the pneumoniamnist **train** split (4,708 images), not test (`src/data/utils.py:171-175`). The README does not say this; the paper does (p.5, Datasets).
+- `--post_norm_last` replaces only the last cached layer with the final-LayerNorm output (`src/data/utils.py:86-96`); layers 0-10 are identical in both caches.
+- MaRS/AE: the AE maps the selected `--layer` CLS token to the **last** layer's CLS token (`src/project.py:108-109`); with the default layer they coincide. Relevant to the planned layer sweep.
+- ODIN perturbs embeddings, not input images (`src/detectors/confidence.py:148-173`).
+- `create_db.py` / `main.py` default `--backbone` is `vit_b16`, not the README's `vit_s16`; we always pass `--backbone vit_s16` explicitly.
+- Paper Table 1 reports AUROC per benchmark only; AUPR and FPR@95 are reported only averaged over all benchmarks including MIDOG, so per-benchmark AUPR/FPR@95 are "not reported".
+
 ## Environment setup
 - 2026-11-09 — `pip install uv` (as specified) failed: Ubuntu 24.04 system Python is "externally managed" (PEP 668). Tried a dedicated venv for uv; failed because `python3-venv`/ensurepip is not installed and needs sudo. Used `python3 -m pip install --user --break-system-packages uv` instead (installs only into `~/.local`; uv is a standalone binary with no Python deps). — Only route without sudo. — None on results; uv version is uv 0.13.7.
 - 2026-11-09 — Data, embeddings and outputs live under `$MARS_ASSETS/` (not `./assets/`), passed as absolute `--root_path/--cache_path/--output_path`. — None on results.
