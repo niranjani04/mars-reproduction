@@ -1,0 +1,45 @@
+{
+  "reference": "$MARS_ASSETS/output/prenorm/vit_s16/chestmnist/mars/test-pneumoniamnist_layer-11_seed-0.json",
+  "candidate": "$MARS_ASSETS/scratch/fresh_clone_290174/output/vit_s16/chestmnist/mars/test-pneumoniamnist_layer-11_seed-0.json",
+  "meta": {
+    "job": "290174",
+    "host": "gpu-node",
+    "pin": "2a755d1d727ca1028de66c4268594b2fae17adfd",
+    "wall_s": "79"
+  },
+  "n_numeric_fields": 4,
+  "n_identical": 3,
+  "only_in_reference": [],
+  "only_in_candidate": [],
+  "max_abs_diff": 0.2557790279388428,
+  "fields": [
+    {
+      "key": "mars.AUPR",
+      "reference": 0.9866158372661755,
+      "candidate": 0.9866158372661755,
+      "diff": 0.0,
+      "identical": true
+    },
+    {
+      "key": "mars.AUROC",
+      "reference": 0.939170709448746,
+      "candidate": 0.939170709448746,
+      "diff": 0.0,
+      "identical": true
+    },
+    {
+      "key": "mars.FPR95",
+      "reference": 0.36023789294817327,
+      "candidate": 0.36023789294817327,
+      "diff": 0.0,
+      "identical": true
+    },
+    {
+      "key": "mars.latency",
+      "reference": 1.434502124786377,
+      "candidate": 1.1787230968475342,
+      "diff": -0.2557790279388428,
+      "identical": false
+    }
+  ]
+}
