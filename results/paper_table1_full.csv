@@ -1,0 +1,10 @@
+method,label_free,midog_cs,midog_near_ood,midog_far_ood,xray_cs,derma_semantic,average_auroc,average_fpr95,significance_mark,source
+msp,no,46.71,48.93,62.73,71.63,48.99,55.80,88.02,,"arXiv:2606.22649v2 Table 1 (p.6), row MSP; verified with pdftotext -layout"
+odin,no,45.53,48.98,63.44,71.63,55.20,56.96,87.33,,"arXiv:2606.22649v2 Table 1 (p.6), row ODIN; verified with pdftotext -layout"
+vim,no,45.84,47.02,76.27,59.26,58.43,57.36,81.05,,"arXiv:2606.22649v2 Table 1 (p.6), row ViM; verified with pdftotext -layout"
+pca_residual,yes,92.09,82.92,100.00,92.90,57.25,85.03,45.31,,"arXiv:2606.22649v2 Table 1 (p.6), row Residual; verified with pdftotext -layout"
+ocsvm,yes,87.68,81.21,99.89,91.80,49.27,81.97,47.95,,"arXiv:2606.22649v2 Table 1 (p.6), row OCSVM; verified with pdftotext -layout"
+knn,yes,90.92,80.10,99.95,90.55,57.42,83.79,47.88,,"arXiv:2606.22649v2 Table 1 (p.6), row Deep kNN; verified with pdftotext -layout"
+ae,yes,86.48,77.80,99.87,92.73,50.90,81.56,50.72,,"arXiv:2606.22649v2 Table 1 (p.6), row AE; verified with pdftotext -layout"
+mahalanobis,no,92.56,83.80,99.99,93.09,57.24,85.34,43.59,,"arXiv:2606.22649v2 Table 1 (p.6), row Maha; verified with pdftotext -layout"
+mars,yes,93.43,83.43,99.98,94.00,59.24,86.01,42.72,"† on average AUROC and FPR@95 (paired Wilcoxon vs Mahalanobis++, p<0.05)","arXiv:2606.22649v2 Table 1 (p.6), row MaRS; verified with pdftotext -layout"
