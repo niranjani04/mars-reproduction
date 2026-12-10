@@ -79,6 +79,21 @@ Protocol (c) picks each method's best setting on the test data, which flatters e
 
 **H7 (MaRS beats AE by ≥ 1 point on chest on the same cache):** REFUTED. MaRS − AE: chest_cs/prenorm +0.88, chest_cs/postnorm +1.11, derma_semantic/prenorm +5.17, derma_semantic/postnorm +6.33. The paper's protocol compares MaRS pre-norm with AE post-norm: +1.67 on chest.
 
+## Experiment 2b (exploratory): the fairness audit on every backbone
+
+Not pre-registered (added 11 Dec after the backbone results). Margin = MaRS − best of Mahalanobis++, Residual, kNN, AE. *paper*: each method at the paper's setting. *same*: every method on MaRS's preprocessing (pre-norm, standardisation on). *best*: each method at its best of the four settings, chosen on test data (an upper bound for every method).
+
+| backbone | benchmark | MaRS (paper) | margin, paper | margin, same | margin, best | best baseline (setting) |
+|---|---|---|---|---|---|---|
+| vit_s16 | Chest X-ray (covariate) | 94.00 | +0.91 | +0.88 | +0.73 | Mahalanobis++ 93.27 (prenorm, std off) |
+| vit_s16 | Dermatoscopy (semantic) | 56.27 | -1.15 | -5.29 | -5.35 | Mahalanobis++ 61.62 (postnorm, std on) |
+| vit_b16 | Chest X-ray (covariate) | 94.07 | +2.05 | +2.02 | +2.02 | AE 92.05 (prenorm, std on) |
+| vit_b16 | Dermatoscopy (semantic) | 60.54 | +2.04 | -0.44 | -0.44 | Mahalanobis++ 60.98 (prenorm, std on) |
+| dinov3_s16 | Chest X-ray (covariate) | 98.67 | +0.61 | +0.03 | +0.03 | AE 98.63 (prenorm, std on) |
+| dinov3_s16 | Dermatoscopy (semantic) | 54.95 | -3.47 | -4.62 | -2.71 | Deep kNN 59.96 (prenorm, std off) |
+| dinov3_b16 | Chest X-ray (covariate) | 97.85 | +0.44 | -0.44 | -0.44 | AE 98.29 (prenorm, std on) |
+| dinov3_b16 | Dermatoscopy (semantic) | 54.21 | +5.74 | -0.84 | -11.38 | AE 65.59 (prenorm, std off) |
+
 ## Experiment 3: residual-space analysis (paper Fig. 2, on chest and derma)
 
 Mean ± std over seeds 0–2 of the MaRS autoencoder (default std). k90 = principal components holding 90% of the ID-train residual variance (of D = 384). ρ ratio = mean OOD/ID energy ratio on the low-variance PCs ÷ on the high-variance PCs (paper: 1.64 on MIDOG + FNAC2019). Subspace AUROCs score MaRS using only that subspace.
@@ -123,9 +138,38 @@ AUROC %, seeds 0–2. MaRS pre-norm, Mahalanobis++ post-norm (paper protocol).
 
 **H10 (MaRS ≥ Mahalanobis++ on chest for every backbone run):** SUPPORTED (4 backbones).
 
+## Experiment 6: can MaRS be improved by choosing the input layer?
+
+Pre-registered in Amendment 1 (11 Dec). ViT-S/16, MaRS and AE pre-norm with standardisation (seeds 0–2), Mahalanobis++ post-norm (once). Upstream's AE always reconstructs layer 11, so at layer l MaRS scores the error of predicting layer 11 from layer l.
+
+| layer | MaRS Chest X-ray | AE Chest X-ray | Mahalanobis++ Chest X-ray | MaRS Dermatoscopy | AE Dermatoscopy | Mahalanobis++ Dermatoscopy |
+|---|---|---|---|---|---|---|
+| 0 | 94.13 | 92.58 | 83.12 | 52.33 | 51.31 | 39.91 |
+| 1 | 94.28 | 93.24 | 95.95 | 53.58 | 50.60 | 62.27 |
+| 2 | 93.88 | 93.05 | 97.06 | 53.80 | 50.70 | 67.33 |
+| 3 | 94.10 | 92.73 | 98.91 | 55.01 | 51.55 | 70.92 |
+| 4 | 93.99 | 92.35 | 98.97 | 55.34 | 51.95 | 65.73 |
+| 5 | 94.16 | 92.97 | 99.08 | 57.04 | 52.09 | 69.90 |
+| 6 | 94.56 | 93.28 | 99.06 | 56.65 | 51.87 | 67.18 |
+| 7 | 94.24 | 93.41 | 98.36 | 57.68 | 51.19 | 63.72 |
+| 8 | 94.43 | 92.81 | 98.77 | 57.57 | 50.81 | 61.02 |
+| 9 | 94.28 | 92.97 | 98.45 | 58.04 | 50.94 | 60.52 |
+| 10 | 94.09 | 92.86 | 97.87 | 58.03 | 51.89 | 58.32 |
+| 11 | 94.00 | 93.12 | 93.09 | 56.27 | 51.11 | 57.24 |
+
+| benchmark | MaRS layer 11 (paper) | MaRS oracle layer | MaRS transfer layer | Maha++ layer 11 | Maha++ oracle layer |
+|---|---|---|---|---|---|
+| Chest X-ray (covariate) | 94.00 | 94.56 (L6) | 94.28 (L9) | 93.09 | 99.08 (L5) |
+| Dermatoscopy (semantic) | 56.27 | 58.04 (L9) | 56.65 (L6) | 57.24 | 70.92 (L3) |
+
+**H11 (oracle layer beats layer 11 by ≥ 1 point somewhere):** SUPPORTED. Gain: Chest X-ray (covariate) +0.56, Dermatoscopy (semantic) +1.76.
+**H12 (transfer-selected layer ≥ layer 11 on both):** SUPPORTED. Change: Chest X-ray (covariate) +0.28, Dermatoscopy (semantic) +0.38.
+**H13 (MaRS's chest margin over Maha++ at oracle layers ≥ at layer 11):** REFUTED (-4.52 vs +0.91).
+
 ## Figures
 
 - `results/contribution/fig_label_fix.png`
 - `results/contribution/fig_norm_audit.png`
 - `results/contribution/fig_residual_spectrum.png`
 - `results/contribution/fig_backbones.png`
+- `results/contribution/fig_layers.png`
