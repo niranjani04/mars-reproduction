@@ -568,6 +568,10 @@ def main() -> None:
     s4, l4 = wilcoxon(R)
     s5, l5 = backbones(R)
     summary.update({"label_fix": s1, "norm_audit": s2, "spectrum": s3, "wilcoxon": s4, "backbones": s5})
+    # the full audit grid, for the PDF report: std_on is the setting actually used, not "flipped"
+    s2["grid"] = [{"method": m, "benchmark": b, "cache": c,
+                   "std_on": (m in ("mars", "ae")) != bool(f), "auroc_values": v}
+                  for (m, b, c, f), v in grid.items() if v]
     md += l1 + l2 + l3 + l4 + l5
     made = figures(R, grid, res_dir, out_dir)
     md += ["## Figures", ""] + [f"- `results/contribution/{f}`" for f in made] + [""]

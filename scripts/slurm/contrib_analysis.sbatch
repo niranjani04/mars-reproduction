@@ -18,4 +18,5 @@ cd "$REPO/mars"
 [[ "$SKIP_SPECTRUM" == "1" ]] || "$UV" run python ../scripts/residual_spectrum.py
 "$UV" run python ../scripts/collect_results.py
 "$UV" run --with matplotlib python ../scripts/contribution_analysis.py
+"$UV" run --with reportlab --with matplotlib python ../report/build_full_report.py
 echo "end=$(date -Is)"
