@@ -1,0 +1,22 @@
+{
+  "benchmark": "derma_semantic",
+  "cache": "postnorm",
+  "seed": 0,
+  "backbone": "vit_s16",
+  "ckpt": "$MARS_ASSETS/output/postnorm/vit_s16/dermamnist/mars/mars_mse_sgd_0.001_e50_s0/ckpts/projection_layer11_seed0.pt",
+  "ckpt_reused": true,
+  "dim": 384,
+  "k90": 131,
+  "k90_fraction": 0.3411458333333333,
+  "anisotropic_lt_one_third": false,
+  "rho_mean_high": 0.9960437629661912,
+  "rho_mean_low": 1.0500889983061208,
+  "rho_ratio_low_over_high": 1.054259900367213,
+  "auroc_mars_full": 0.5328798185941043,
+  "auroc_mars_high_subspace": 0.4926521333170949,
+  "auroc_mars_low_subspace": 0.5408685213215721,
+  "auroc_l2": 0.4720786865470826,
+  "n_train": 1535,
+  "n_id_test": 441,
+  "n_ood": 1564
+}

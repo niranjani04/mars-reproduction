@@ -1,0 +1,568 @@
+{
+  "label_fix": {
+    "mars_seeds": [
+      93.91707094487461,
+      93.96445456139931,
+      94.10509141523322,
+      94.04307250655317,
+      93.74740779122091,
+      93.83260910872103,
+      94.418501789204,
+      93.86792904811878,
+      93.92433793505978,
+      93.93491507478078
+    ],
+    "H1": {
+      "verdict": "REFUTED",
+      "std_fixed": {
+        "msp": 5.850296834521922,
+        "vim": 27.5292067715408
+      },
+      "std_original": {
+        "msp": 17.169785952254728,
+        "vim": 28.681030315873105
+      }
+    },
+    "H2": {
+      "verdict": "OUTCOME A \u2014 the paper's chest ranking holds with real labels",
+      "tests": {
+        "msp": {
+          "diff_vs_mars": -53.428620175906794,
+          "p": 3.388749101148146e-10,
+          "test": "Welch t",
+          "class": "significantly below MaRS"
+        },
+        "odin": {
+          "diff_vs_mars": -53.428642852703526,
+          "p": 3.39723204922355e-10,
+          "test": "Welch t",
+          "class": "significantly below MaRS"
+        },
+        "vim": {
+          "diff_vs_mars": -55.581820609513656,
+          "p": 0.00012752169309886247,
+          "test": "Welch t",
+          "class": "significantly below MaRS"
+        },
+        "mahalanobis": {
+          "diff_vs_mars": -0.883375137542572,
+          "p": 1.0861148282268184e-07,
+          "test": "one-sample t (MaRS seeds vs deterministic value)",
+          "class": "significantly below MaRS"
+        }
+      }
+    },
+    "H3": {
+      "verdict": "SUPPORTED (change +0.01 points)",
+      "change": 0.005410238686408775
+    },
+    "H4": {
+      "verdict": "SUPPORTED (max per-seed |ODIN \u2212 MSP| = 0.0042 points)",
+      "original": {
+        "max_abs_diff": 0.00027032256647885333,
+        "n": 10
+      },
+      "fixed": {
+        "max_abs_diff": 0.004221955600741012,
+        "n": 10
+      }
+    },
+    "maha_fixed_settings": {
+      "prenorm_binlabel": 93.27066198938245,
+      "postnorm_binlabel": 93.09216387997398,
+      "prenorm_binlabel_std": 89.36202775973207,
+      "postnorm_binlabel_std": 88.87479287421004
+    }
+  },
+  "norm_audit": {
+    "H5": {
+      "verdict": "REPLICATED",
+      "pca_residual": {
+        "pre": 74.29033291059211,
+        "post": 75.07348869852083,
+        "post_minus_pre": 0.7831557879287203,
+        "matches_paper": true
+      },
+      "mahalanobis": {
+        "pre": 74.64333462412678,
+        "post": 75.16489789284077,
+        "post_minus_pre": 0.5215632687139902,
+        "matches_paper": true
+      },
+      "mars": {
+        "pre": 75.13513554445198,
+        "post": 74.00245905360109,
+        "post_minus_pre": -1.1326764908508977,
+        "matches_paper": true
+      }
+    },
+    "H6": {
+      "chest_cs": {
+        "(a) paper: MaRS pre-norm, baselines post-norm": {
+          "mars": 93.9955389738357,
+          "best_baseline": "mahalanobis",
+          "best_value": 93.08675364128756,
+          "margin": 0.908785332548149,
+          "two_sd": 0.19557714427668166,
+          "survives": true
+        },
+        "(b) same cache: prenorm": {
+          "mars": 93.9955389738357,
+          "best_baseline": "mahalanobis",
+          "best_value": 93.26556515444214,
+          "margin": 0.7299738193935639,
+          "two_sd": 0.19557714427668166,
+          "survives": true
+        },
+        "(b) same cache: postnorm": {
+          "mars": 93.43004467957026,
+          "best_baseline": "mahalanobis",
+          "best_value": 93.08675364128756,
+          "margin": 0.34329103828270036,
+          "two_sd": 0.17799809632460462,
+          "survives": true
+        },
+        "(c) every method at its best setting": {
+          "mars": 93.9955389738357,
+          "best_baseline": "mahalanobis_fixed",
+          "best_value": 93.27066198938245,
+          "margin": 0.7248769844532603,
+          "two_sd": 0.19557714427668166,
+          "survives": true
+        }
+      },
+      "derma_semantic": {
+        "(a) paper: MaRS pre-norm, baselines post-norm": {
+          "mars": 56.274732115068254,
+          "best_baseline": "knn",
+          "best_value": 57.42456402850996,
+          "margin": -1.1498319134417088,
+          "two_sd": 2.646119859419002,
+          "survives": false
+        },
+        "(b) same cache: prenorm": {
+          "mars": 56.274732115068254,
+          "best_baseline": "mahalanobis",
+          "best_value": 56.021104093811424,
+          "margin": 0.25362802125683004,
+          "two_sd": 2.646119859419002,
+          "survives": false
+        },
+        "(b) same cache: postnorm": {
+          "mars": 54.57487342763192,
+          "best_baseline": "knn",
+          "best_value": 57.42456402850996,
+          "margin": -2.8496906008780414,
+          "two_sd": 2.256093019412913,
+          "survives": false
+        },
+        "(c) every method at its best setting": {
+          "mars": 56.274732115068254,
+          "best_baseline": "mahalanobis",
+          "best_value": 61.62015530850022,
+          "margin": -5.345423193431969,
+          "two_sd": 2.646119859419002,
+          "survives": false
+        }
+      }
+    },
+    "H7": {
+      "verdict": "REFUTED",
+      "mars_minus_ae": {
+        "chest_cs/prenorm": 0.877913012072824,
+        "chest_cs/postnorm": 1.1084022149318855,
+        "derma_semantic/prenorm": 5.167840082893065,
+        "derma_semantic/postnorm": 6.33161477151247
+      }
+    }
+  },
+  "spectrum": {
+    "chest_cs/prenorm": {
+      "k90": 204.0,
+      "k90_fraction": 0.53125,
+      "rho_ratio_low_over_high": 1.3302717310138685,
+      "auroc_mars_full": 0.9399553897383571,
+      "auroc_mars_high_subspace": 0.93510722946632,
+      "auroc_mars_low_subspace": 0.9394057938196226,
+      "auroc_l2": 0.931176262773759,
+      "per_seed": [
+        {
+          "benchmark": "chest_cs",
+          "cache": "prenorm",
+          "seed": 0,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/prenorm/vit_s16/chestmnist/mars/mars_mse_sgd_0.001_e50_s0/ckpts/projection_layer11_seed0.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 204,
+          "k90_fraction": 0.53125,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 2.3079780577986173,
+          "rho_mean_low": 3.1317231117106443,
+          "rho_ratio_low_over_high": 1.3569119953842745,
+          "auroc_mars_full": 0.939170709448746,
+          "auroc_mars_high_subspace": 0.9323812102277864,
+          "auroc_mars_low_subspace": 0.9399379237128697,
+          "auroc_l2": 0.92816853365034,
+          "n_train": 78468,
+          "n_id_test": 22433,
+          "n_ood": 4708
+        },
+        {
+          "benchmark": "chest_cs",
+          "cache": "prenorm",
+          "seed": 1,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/prenorm/vit_s16/chestmnist/mars/mars_mse_sgd_0.001_e50_s1/ckpts/projection_layer11_seed1.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 204,
+          "k90_fraction": 0.53125,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 2.332425545734086,
+          "rho_mean_low": 3.1338180969568383,
+          "rho_ratio_low_over_high": 1.3435876239172853,
+          "auroc_mars_full": 0.9396445456139931,
+          "auroc_mars_high_subspace": 0.9352300976217637,
+          "auroc_mars_low_subspace": 0.9387974749391571,
+          "auroc_l2": 0.9293175418496259,
+          "n_train": 78468,
+          "n_id_test": 22433,
+          "n_ood": 4708
+        },
+        {
+          "benchmark": "chest_cs",
+          "cache": "prenorm",
+          "seed": 2,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/prenorm/vit_s16/chestmnist/mars/mars_mse_sgd_0.001_e50_s2/ckpts/projection_layer11_seed2.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 204,
+          "k90_fraction": 0.53125,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 2.41012397400693,
+          "rho_mean_low": 3.10982049830539,
+          "rho_ratio_low_over_high": 1.2903155737400454,
+          "auroc_mars_full": 0.9410509141523322,
+          "auroc_mars_high_subspace": 0.9377103805494098,
+          "auroc_mars_low_subspace": 0.939481982806841,
+          "auroc_l2": 0.9360427128213112,
+          "n_train": 78468,
+          "n_id_test": 22433,
+          "n_ood": 4708
+        }
+      ]
+    },
+    "chest_cs/postnorm": {
+      "k90": 204.0,
+      "k90_fraction": 0.53125,
+      "rho_ratio_low_over_high": 1.3114780654719782,
+      "auroc_mars_full": 0.9343004467957027,
+      "auroc_mars_high_subspace": 0.928064728522353,
+      "auroc_mars_low_subspace": 0.9350455649910808,
+      "auroc_l2": 0.923216427802514,
+      "per_seed": [
+        {
+          "benchmark": "chest_cs",
+          "cache": "postnorm",
+          "seed": 0,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/postnorm/vit_s16/chestmnist/mars/mars_mse_sgd_0.001_e50_s0/ckpts/projection_layer11_seed0.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 204,
+          "k90_fraction": 0.53125,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 2.332114245119746,
+          "rho_mean_low": 3.0989627820813577,
+          "rho_ratio_low_over_high": 1.3288211709895184,
+          "auroc_mars_full": 0.9335004782105619,
+          "auroc_mars_high_subspace": 0.9252952083388802,
+          "auroc_mars_low_subspace": 0.9356474453655842,
+          "auroc_l2": 0.9194872688202358,
+          "n_train": 78468,
+          "n_id_test": 22433,
+          "n_ood": 4708
+        },
+        {
+          "benchmark": "chest_cs",
+          "cache": "postnorm",
+          "seed": 1,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/postnorm/vit_s16/chestmnist/mars/mars_mse_sgd_0.001_e50_s1/ckpts/projection_layer11_seed1.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 204,
+          "k90_fraction": 0.53125,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 2.3500162283760506,
+          "rho_mean_low": 3.105196949636187,
+          "rho_ratio_low_over_high": 1.3213512792556308,
+          "auroc_mars_full": 0.9341417534043884,
+          "auroc_mars_high_subspace": 0.9287333799910398,
+          "auroc_mars_low_subspace": 0.9342406696864269,
+          "auroc_l2": 0.9227277120606208,
+          "n_train": 78468,
+          "n_id_test": 22433,
+          "n_ood": 4708
+        },
+        {
+          "benchmark": "chest_cs",
+          "cache": "postnorm",
+          "seed": 2,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/postnorm/vit_s16/chestmnist/mars/mars_mse_sgd_0.001_e50_s2/ckpts/projection_layer11_seed2.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 204,
+          "k90_fraction": 0.53125,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 2.410498420826435,
+          "rho_mean_low": 3.0957109110724788,
+          "rho_ratio_low_over_high": 1.2842617461707857,
+          "auroc_mars_full": 0.9352591087721576,
+          "auroc_mars_high_subspace": 0.9301655972371387,
+          "auroc_mars_low_subspace": 0.9352485799212313,
+          "auroc_l2": 0.9274343025266856,
+          "n_train": 78468,
+          "n_id_test": 22433,
+          "n_ood": 4708
+        }
+      ]
+    },
+    "derma_semantic/prenorm": {
+      "k90": 132.0,
+      "k90_fraction": 0.34375,
+      "rho_ratio_low_over_high": 1.0329765465048566,
+      "auroc_mars_full": 0.5627473211506825,
+      "auroc_mars_high_subspace": 0.5178143721256618,
+      "auroc_mars_low_subspace": 0.5692151256637922,
+      "auroc_l2": 0.5110686786792011,
+      "per_seed": [
+        {
+          "benchmark": "derma_semantic",
+          "cache": "prenorm",
+          "seed": 0,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/prenorm/vit_s16/dermamnist/mars/mars_mse_sgd_0.001_e50_s0/ckpts/projection_layer11_seed0.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 130,
+          "k90_fraction": 0.3385416666666667,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 1.01661613376881,
+          "rho_mean_low": 1.0477042958198113,
+          "rho_ratio_low_over_high": 1.030580040015449,
+          "auroc_mars_full": 0.5479989097088112,
+          "auroc_mars_high_subspace": 0.5196107428478638,
+          "auroc_mars_low_subspace": 0.552177392696209,
+          "auroc_l2": 0.5024850519918111,
+          "n_train": 1535,
+          "n_id_test": 441,
+          "n_ood": 1564
+        },
+        {
+          "benchmark": "derma_semantic",
+          "cache": "prenorm",
+          "seed": 1,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/prenorm/vit_s16/dermamnist/mars/mars_mse_sgd_0.001_e50_s1/ckpts/projection_layer11_seed1.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 133,
+          "k90_fraction": 0.3463541666666667,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 1.031947461330002,
+          "rho_mean_low": 1.056703360218782,
+          "rho_ratio_low_over_high": 1.0239894954117859,
+          "auroc_mars_full": 0.5735729074238392,
+          "auroc_mars_high_subspace": 0.5308152246405808,
+          "auroc_mars_low_subspace": 0.5790040653942737,
+          "auroc_l2": 0.5284606596261694,
+          "n_train": 1535,
+          "n_id_test": 441,
+          "n_ood": 1564
+        },
+        {
+          "benchmark": "derma_semantic",
+          "cache": "prenorm",
+          "seed": 2,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/prenorm/vit_s16/dermamnist/mars/mars_mse_sgd_0.001_e50_s2/ckpts/projection_layer11_seed2.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 133,
+          "k90_fraction": 0.3463541666666667,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 1.0226473755834475,
+          "rho_mean_low": 1.0680121196089691,
+          "rho_ratio_low_over_high": 1.044360104087335,
+          "auroc_mars_full": 0.5666701463193973,
+          "auroc_mars_high_subspace": 0.5030171488885409,
+          "auroc_mars_low_subspace": 0.5764639189008938,
+          "auroc_l2": 0.502260324419623,
+          "n_train": 1535,
+          "n_id_test": 441,
+          "n_ood": 1564
+        }
+      ]
+    },
+    "derma_semantic/postnorm": {
+      "k90": 132.33333333333334,
+      "k90_fraction": 0.3446180555555556,
+      "rho_ratio_low_over_high": 1.0469877316707947,
+      "auroc_mars_full": 0.5457487342763192,
+      "auroc_mars_high_subspace": 0.49327218810229406,
+      "auroc_mars_low_subspace": 0.5547774665421724,
+      "auroc_l2": 0.48243258656119453,
+      "per_seed": [
+        {
+          "benchmark": "derma_semantic",
+          "cache": "postnorm",
+          "seed": 0,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/postnorm/vit_s16/dermamnist/mars/mars_mse_sgd_0.001_e50_s0/ckpts/projection_layer11_seed0.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 131,
+          "k90_fraction": 0.3411458333333333,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 0.9960437629661912,
+          "rho_mean_low": 1.0500889983061208,
+          "rho_ratio_low_over_high": 1.054259900367213,
+          "auroc_mars_full": 0.5328798185941043,
+          "auroc_mars_high_subspace": 0.4926521333170949,
+          "auroc_mars_low_subspace": 0.5408685213215721,
+          "auroc_l2": 0.4720786865470826,
+          "n_train": 1535,
+          "n_id_test": 441,
+          "n_ood": 1564
+        },
+        {
+          "benchmark": "derma_semantic",
+          "cache": "postnorm",
+          "seed": 1,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/postnorm/vit_s16/dermamnist/mars/mars_mse_sgd_0.001_e50_s1/ckpts/projection_layer11_seed1.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 133,
+          "k90_fraction": 0.3463541666666667,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 1.010939915310581,
+          "rho_mean_low": 1.0498885510765505,
+          "rho_ratio_low_over_high": 1.038527151986084,
+          "auroc_mars_full": 0.5539273680486687,
+          "auroc_mars_high_subspace": 0.503310019660038,
+          "auroc_mars_low_subspace": 0.5618870736700478,
+          "auroc_l2": 0.501207729468599,
+          "n_train": 1535,
+          "n_id_test": 441,
+          "n_ood": 1564
+        },
+        {
+          "benchmark": "derma_semantic",
+          "cache": "postnorm",
+          "seed": 2,
+          "backbone": "vit_s16",
+          "ckpt": "$MARS_ASSETS/output/postnorm/vit_s16/dermamnist/mars/mars_mse_sgd_0.001_e50_s2/ckpts/projection_layer11_seed2.pt",
+          "ckpt_reused": true,
+          "dim": 384,
+          "k90": 133,
+          "k90_fraction": 0.3463541666666667,
+          "anisotropic_lt_one_third": false,
+          "rho_mean_high": 1.0073730329317578,
+          "rho_mean_low": 1.0559043798771957,
+          "rho_ratio_low_over_high": 1.0481761426590872,
+          "auroc_mars_full": 0.5504390161861846,
+          "auroc_mars_high_subspace": 0.48385441132974927,
+          "auroc_mars_low_subspace": 0.5615768046348975,
+          "auroc_l2": 0.474011343667902,
+          "n_train": 1535,
+          "n_id_test": 441,
+          "n_ood": 1564
+        }
+      ]
+    },
+    "H8": "REFUTED",
+    "H9": {
+      "verdict": "PARTIAL",
+      "chest_cs": {
+        "k90_pre": 204.0,
+        "k90_post": 204.0,
+        "pre_more_anisotropic": false
+      },
+      "derma_semantic": {
+        "k90_pre": 132.0,
+        "k90_post": 132.33333333333334,
+        "pre_more_anisotropic": true
+      }
+    }
+  },
+  "wilcoxon": {
+    "seeds 0\u20132/original": {
+      "n": 6,
+      "mars_wins": 4,
+      "median_diff": 0.4722829507884718,
+      "p_auroc": 0.6875,
+      "p_fpr95": 0.4375
+    },
+    "seeds 0\u20132/fixed": {
+      "n": 6,
+      "mars_wins": 4,
+      "median_diff": 0.46957783144527254,
+      "p_auroc": 0.6875,
+      "p_fpr95": 0.4375
+    },
+    "seeds 0\u20139/original": {
+      "n": 20,
+      "mars_wins": 14,
+      "median_diff": 0.7635154371323283,
+      "p_auroc": 0.5216732025146484,
+      "p_fpr95": 0.014447939890101425
+    },
+    "seeds 0\u20139/fixed": {
+      "n": 20,
+      "mars_wins": 14,
+      "median_diff": 0.7581051984459297,
+      "p_auroc": 0.5216732025146484,
+      "p_fpr95": 0.014447939890101425
+    }
+  },
+  "backbones": {
+    "vit_s16/chest_cs": {
+      "mars": [
+        93.91707094487461,
+        93.96445456139931,
+        94.10509141523322
+      ],
+      "maha": [
+        93.08675364128757,
+        93.08675364128757,
+        93.08675364128757
+      ],
+      "maha_fixed": [
+        93.09216387997398,
+        93.09216387997398,
+        93.09216387997398
+      ],
+      "diff": 0.908785332548149
+    },
+    "vit_s16/derma_semantic": {
+      "mars": [
+        54.799890970881115,
+        57.35729074238392,
+        56.66701463193973
+      ],
+      "maha": [
+        57.243042144393996,
+        57.243042144393996,
+        57.243042144393996
+      ],
+      "maha_fixed": [],
+      "diff": -0.9683100293257425
+    },
+    "H10": "SUPPORTED"
+  }
+}

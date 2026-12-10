@@ -1,0 +1,22 @@
+{
+  "benchmark": "chest_cs",
+  "cache": "prenorm",
+  "seed": 2,
+  "backbone": "vit_s16",
+  "ckpt": "$MARS_ASSETS/output/prenorm/vit_s16/chestmnist/mars/mars_mse_sgd_0.001_e50_s2/ckpts/projection_layer11_seed2.pt",
+  "ckpt_reused": true,
+  "dim": 384,
+  "k90": 204,
+  "k90_fraction": 0.53125,
+  "anisotropic_lt_one_third": false,
+  "rho_mean_high": 2.41012397400693,
+  "rho_mean_low": 3.10982049830539,
+  "rho_ratio_low_over_high": 1.2903155737400454,
+  "auroc_mars_full": 0.9410509141523322,
+  "auroc_mars_high_subspace": 0.9377103805494098,
+  "auroc_mars_low_subspace": 0.939481982806841,
+  "auroc_l2": 0.9360427128213112,
+  "n_train": 78468,
+  "n_id_test": 22433,
+  "n_ood": 4708
+}
