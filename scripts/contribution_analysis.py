@@ -327,6 +327,52 @@ def norm_audit(R: Runs, main_rows):
 
 
 # ---------------------------------------------------------------- Experiment 3
+BACKBONES = ("vit_s16", "vit_b16", "dinov3_s16", "dinov3_b16")
+BASES = ("mahalanobis", "pca_residual", "knn", "ae")
+
+
+def audit_backbones(R: Runs):
+    """Exploratory (added 11 Dec, not pre-registered): the H6 comparison for every backbone.
+    'paper' = each method at the paper's setting; 'same' = every method on MaRS's preprocessing (pre-norm, std on);
+    'best' = each method at its best of the four settings (selected on test data: an upper bound for all)."""
+    def val(m, b, bb, cache, std_on):
+        default_on = m in ("mars", "ae")
+        c = cache if std_on == default_on else flip(m, cache)
+        v = R.auroc(m, c, b, backbone=bb, seeds=S3 if m in ("mars", "ae") else [0])
+        return st.fmean(v) if v else None
+
+    rows, lines = [], ["## Experiment 2b (exploratory): the fairness audit on every backbone", "",
+                       "Not pre-registered (added 11 Dec after the backbone results). Margin = MaRS − best of "
+                       "Mahalanobis++, Residual, kNN, AE. *paper*: each method at the paper's setting. *same*: every "
+                       "method on MaRS's preprocessing (pre-norm, standardisation on). *best*: each method at its best "
+                       "of the four settings, chosen on test data (an upper bound for every method).", "",
+                       "| backbone | benchmark | MaRS (paper) | margin, paper | margin, same | margin, best | best baseline (setting) |",
+                       "|---|---|---|---|---|---|---|"]
+    settings = [(c, on) for c in ("prenorm", "postnorm") for on in (True, False)]
+    for bb in BACKBONES:
+        for b in BENCHES:
+            mars = val("mars", b, bb, "prenorm", True)
+            paper_b = {m: val(m, b, bb, "postnorm", m == "ae") for m in BASES}
+            same_b = {m: val(m, b, bb, "prenorm", True) for m in BASES}
+            all_b = {(m, c, on): val(m, b, bb, c, on) for m in BASES for c, on in settings}
+            mars_best = max((v for v in (val("mars", b, bb, c, on) for c, on in settings) if v is not None), default=None)
+            complete = mars is not None and all(v is not None for v in all_b.values())
+            if not complete:
+                lines.append(f"| {bb} | {BNAME[b]} | {'not run' if mars is None else f'{mars:.2f}'} | incomplete | | | |")
+                continue
+            pb = max(paper_b, key=paper_b.get); sb = max(same_b, key=same_b.get); ab = max(all_b, key=all_b.get)
+            r = {"backbone": bb, "benchmark": b, "mars": mars, "mars_best": mars_best,
+                 "paper_margin": mars - paper_b[pb], "paper_best": pb,
+                 "same_margin": mars - same_b[sb], "same_best": sb,
+                 "best_margin": mars_best - all_b[ab], "best_best": f"{ab[0]} {ab[1]} std {'on' if ab[2] else 'off'}",
+                 "best_value": all_b[ab]}
+            rows.append(r)
+            lines.append(f"| {bb} | {BNAME[b]} | {mars:.2f} | {r['paper_margin']:+.2f} | {r['same_margin']:+.2f} | "
+                         f"{r['best_margin']:+.2f} | {MNAME[ab[0]]} {all_b[ab]:.2f} ({ab[1]}, std {'on' if ab[2] else 'off'}) |")
+    lines.append("")
+    return rows, lines
+
+
 def spectrum(res_dir: Path, R: Runs):
     f = res_dir / "residual_spectrum" / "summary.json"
     lines = ["## Experiment 3: residual-space analysis (paper Fig. 2, on chest and derma)", ""]
@@ -564,15 +610,17 @@ def main() -> None:
                        "from `PREREGISTRATION.md`. Backbone vit_s16, last layer, unless stated.", ""]
     s1, l1, rows1 = label_fix(R, Path(args.logs), res_dir)
     s2, l2, grid = norm_audit(R, None)
+    s2b, l2b = audit_backbones(R)
     s3, l3 = spectrum(res_dir, R)
     s4, l4 = wilcoxon(R)
     s5, l5 = backbones(R)
-    summary.update({"label_fix": s1, "norm_audit": s2, "spectrum": s3, "wilcoxon": s4, "backbones": s5})
+    summary.update({"label_fix": s1, "norm_audit": s2, "audit_backbones": s2b, "spectrum": s3, "wilcoxon": s4,
+                    "backbones": s5})
     # the full audit grid, for the PDF report: std_on is the setting actually used, not "flipped"
     s2["grid"] = [{"method": m, "benchmark": b, "cache": c,
                    "std_on": (m in ("mars", "ae")) != bool(f), "auroc_values": v}
                   for (m, b, c, f), v in grid.items() if v]
-    md += l1 + l2 + l3 + l4 + l5
+    md += l1 + l2 + l2b + l3 + l4 + l5
     made = figures(R, grid, res_dir, out_dir)
     md += ["## Figures", ""] + [f"- `results/contribution/{f}`" for f in made] + [""]
     (out_dir / "summary.md").write_text("\n".join(md))
