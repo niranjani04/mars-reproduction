@@ -117,4 +117,25 @@ If DINOv3 weights are gated or the extraction does not finish before the deadlin
 
 ## Amendments
 
-None yet.
+### Amendment 1 (11 Dec 2026, after Experiments 1–5, before the runs below)
+
+**Experiment 2b (exploratory, no prediction).** The Experiment 2 grid repeated for vit_b16, dinov3_s16 and
+dinov3_b16, because Experiment 5 showed the dermatoscopy ranking depends on the backbone. Reported with the H6
+protocols; no hypothesis, since the decision to run it was made after seeing Experiment 5.
+
+**Experiment 6: can MaRS be improved by choosing the input layer?** MaRS's autoencoder can read any of the 12
+cached CLS layers (`--layer`); the paper uses the last. We run MaRS and AE (seeds 0–2) and Mahalanobis++
+(deterministic) at layers 0–11, ViT-S/16, both benchmarks, each method at its paper setting (MaRS/AE pre-norm with
+standardisation, Mahalanobis++ post-norm without). Note that upstream's AE always reconstructs the last layer, so
+at layer l < 11 MaRS scores the error of predicting layer 11 from layer l.
+
+Layer choice is reported three ways:
+- *oracle*: best layer per benchmark on the test data (an upper bound, not a usable method);
+- *transfer*: the layer that is best on the *other* benchmark (no test data of the target benchmark is used);
+- *fixed*: layer 11 (the paper).
+
+- **H11:** oracle-layer MaRS beats layer-11 MaRS by ≥ 1 AUROC point on at least one benchmark.
+- **H12:** transfer-selected MaRS is at least as good as layer-11 MaRS on both benchmarks.
+- **H13:** with every method at its own oracle layer, MaRS's margin over Mahalanobis++ is at least its layer-11
+  margin on chest X-ray (i.e. layer choice does not help the baseline more than it helps MaRS).
+
