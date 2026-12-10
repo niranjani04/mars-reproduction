@@ -472,21 +472,27 @@ def figures(R: Runs, grid, res_dir: Path, out_dir: Path):
     plt.close(fig)
     made.append("fig_label_fix.png")
 
-    # 2. Fig 3 right analogue
-    fig, ax = plt.subplots(figsize=(6, 3.4))
+    # 2. Fig 3 right analogue: per method, pre-norm vs post-norm (default std), dumbbell per benchmark + mean
     ms = ("pca_residual", "mahalanobis", "knn", "ae", "mars")
-    for k, (c, col) in enumerate((("prenorm", "#ed7d31"), ("postnorm", "#4472c4"))):
-        vals = []
-        for m in ms:
-            v = [grid.get((m, b, c, False)) for b in BENCHES]
-            vals.append(st.fmean([st.fmean(x) for x in v]) if all(v) else np.nan)
-        ax.bar(np.arange(len(ms)) + (k - 0.5) * 0.38, vals, 0.38, color=col, label=c)
-    ax.set_xticks(range(len(ms)), [MNAME[m] for m in ms])
-    ax.set_ylabel("mean AUROC over chest + derma (%)")
-    lo = np.nanmin([st.fmean(v) for v in grid.values() if v] or [50])
-    ax.set_ylim(max(40, lo - 5), None)
-    ax.set_title("Pre- vs post-norm features (default standardisation)")
-    ax.legend(fontsize=8)
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.2), sharey=True)
+    for ax, (title, benches) in zip(axes, (("Chest X-ray", ("chest_cs",)), ("Dermatoscopy", ("derma_semantic",)),
+                                           ("Mean of the two", BENCHES))):
+        for i, m in enumerate(ms):
+            vals = []
+            for c in ("prenorm", "postnorm"):
+                v = [grid.get((m, b, c, False)) for b in benches]
+                vals.append(st.fmean([st.fmean(x) for x in v]) if all(v) else np.nan)
+            col = "#2e75b6" if m == "mars" else "0.45"
+            ax.plot(vals, [i, i], color=col, lw=1.5, zorder=1)
+            ax.scatter([vals[0]], [i], s=36, facecolor="white", edgecolor=col, lw=1.5, zorder=2,
+                       label="pre-norm" if i == 0 else None)
+            ax.scatter([vals[1]], [i], s=36, color=col, zorder=3, label="post-norm" if i == 0 else None)
+        ax.set_title(title, fontsize=10)
+        ax.grid(axis="x", color="0.9")
+        ax.set_xlabel("AUROC (%)")
+    axes[0].set_yticks(range(len(ms)), [MNAME[m] for m in ms])
+    axes[0].legend(fontsize=8, loc="lower left", frameon=False)
+    fig.suptitle("Pre-norm (open) vs post-norm (filled) features, default standardisation", fontsize=10)
     fig.tight_layout()
     fig.savefig(out_dir / "fig_norm_audit.png", dpi=200)
     plt.close(fig)
