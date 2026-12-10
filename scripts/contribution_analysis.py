@@ -54,10 +54,17 @@ def fp(p):
 
 class Runs:
     def __init__(self, runs):
-        self.idx = {}
+        self.idx = {}    # last layer (11): every experiment except the layer sweep
+        self.lidx = {}   # every layer, for Experiment 6
         for r in runs:
             k = (r["method"], r["cache"], r["benchmark"], r["backbone"])
-            self.idx.setdefault(k, {})[r["seed"]] = r
+            self.lidx.setdefault(k + (int(r["layer"]),), {})[r["seed"]] = r
+            if int(r["layer"]) == 11:
+                self.idx.setdefault(k, {})[r["seed"]] = r
+
+    def at_layer(self, method, cache, bench, layer, backbone="vit_s16", seeds=None):
+        d = self.lidx.get((method, cache, bench, backbone, layer), {})
+        return [100 * d[s]["AUROC"] for s in sorted(d) if seeds is None or s in seeds]
 
     def auroc(self, method, cache, bench, backbone="vit_s16", seeds=None):
         d = self.idx.get((method, cache, bench, backbone), {})
@@ -373,6 +380,71 @@ def audit_backbones(R: Runs):
     return rows, lines
 
 
+LAYERS = list(range(12))
+LSET = {"mars": ("prenorm", S3), "ae": ("prenorm", S3), "mahalanobis": ("postnorm", [0])}
+
+
+def layer_sweep(R: Runs):
+    """Experiment 6 (Amendment 1): input-layer sweep, ViT-S/16."""
+    out, lines = {}, ["## Experiment 6: can MaRS be improved by choosing the input layer?", "",
+                      "Pre-registered in Amendment 1 (11 Dec). ViT-S/16, MaRS and AE pre-norm with standardisation "
+                      "(seeds 0–2), Mahalanobis++ post-norm (once). Upstream's AE always reconstructs layer 11, so at "
+                      "layer l MaRS scores the error of predicting layer 11 from layer l.", ""]
+    curves = {}
+    for b in BENCHES:
+        for m, (c, seeds) in LSET.items():
+            curves[(m, b)] = {l: (st.fmean(v) if (v := R.at_layer(m, c, b, l, seeds=seeds)) else None) for l in LAYERS}
+    lines += ["| layer | " + " | ".join(f"{MNAME[m]} {BNAME[b].split(' (')[0]}" for b in BENCHES for m in LSET) + " |",
+              "|---" * (1 + 2 * len(LSET)) + "|"]
+    for l in LAYERS:
+        lines.append(f"| {l} | " + " | ".join("—" if curves[(m, b)][l] is None else f"{curves[(m, b)][l]:.2f}"
+                                             for b in BENCHES for m in LSET) + " |")
+    lines.append("")
+    complete = all(v is not None for cv in curves.values() for v in cv.values())
+    out["curves"] = {f"{m}/{b}": cv for (m, b), cv in curves.items()}
+    if not complete:
+        lines += ["Sweep incomplete; verdicts not computed.", ""]
+        out["complete"] = False
+        return out, lines
+    out["complete"] = True
+    best = {k: max(cv, key=cv.get) for k, cv in curves.items()}
+    res = {}
+    for b in BENCHES:
+        other = [x for x in BENCHES if x != b][0]
+        mc = curves[("mars", b)]
+        tl = best[("mars", other)]
+        res[b] = {"layer11": mc[11], "oracle_layer": best[("mars", b)], "oracle": mc[best[("mars", b)]],
+                  "transfer_layer": tl, "transfer": mc[tl],
+                  "maha_layer11": curves[("mahalanobis", b)][11],
+                  "maha_oracle_layer": best[("mahalanobis", b)], "maha_oracle": curves[("mahalanobis", b)][best[("mahalanobis", b)]],
+                  "ae_oracle_layer": best[("ae", b)], "ae_oracle": curves[("ae", b)][best[("ae", b)]]}
+    out["by_benchmark"] = res
+    lines += ["| benchmark | MaRS layer 11 (paper) | MaRS oracle layer | MaRS transfer layer | Maha++ layer 11 | Maha++ oracle layer |",
+              "|---|---|---|---|---|---|"]
+    for b, r in res.items():
+        lines.append(f"| {BNAME[b]} | {r['layer11']:.2f} | {r['oracle']:.2f} (L{r['oracle_layer']}) | "
+                     f"{r['transfer']:.2f} (L{r['transfer_layer']}) | {r['maha_layer11']:.2f} | "
+                     f"{r['maha_oracle']:.2f} (L{r['maha_oracle_layer']}) |")
+    lines.append("")
+    gain = {b: r["oracle"] - r["layer11"] for b, r in res.items()}
+    h11 = any(g >= 1 for g in gain.values())
+    tgain = {b: r["transfer"] - r["layer11"] for b, r in res.items()}
+    h12 = all(g >= 0 for g in tgain.values())
+    rc = res["chest_cs"]
+    m11, mor = rc["layer11"] - rc["maha_layer11"], rc["oracle"] - rc["maha_oracle"]
+    h13 = mor >= m11
+    out.update({"H11": {"verdict": "SUPPORTED" if h11 else "REFUTED", "oracle_gain": gain},
+                "H12": {"verdict": "SUPPORTED" if h12 else "REFUTED", "transfer_gain": tgain},
+                "H13": {"verdict": "SUPPORTED" if h13 else "REFUTED", "margin_layer11": m11, "margin_oracle": mor}})
+    lines += [f"**H11 (oracle layer beats layer 11 by ≥ 1 point somewhere):** {out['H11']['verdict']}. Gain: "
+              + ", ".join(f"{BNAME[b]} {g:+.2f}" for b, g in gain.items()) + ".",
+              f"**H12 (transfer-selected layer ≥ layer 11 on both):** {out['H12']['verdict']}. Change: "
+              + ", ".join(f"{BNAME[b]} {g:+.2f}" for b, g in tgain.items()) + ".",
+              f"**H13 (MaRS's chest margin over Maha++ at oracle layers ≥ at layer 11):** {out['H13']['verdict']} "
+              f"({mor:+.2f} vs {m11:+.2f}).", ""]
+    return out, lines
+
+
 def spectrum(res_dir: Path, R: Runs):
     f = res_dir / "residual_spectrum" / "summary.json"
     lines = ["## Experiment 3: residual-space analysis (paper Fig. 2, on chest and derma)", ""]
@@ -587,6 +659,22 @@ def figures(R: Runs, grid, res_dir: Path, out_dir: Path):
         fig.savefig(out_dir / "fig_backbones.png", dpi=200)
         plt.close(fig)
         made.append("fig_backbones.png")
+    # 6. layer sweep
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.2), sharey=False)
+    any_layer = False
+    for ax, b in zip(axes, BENCHES):
+        for i, (m, (c, seeds)) in enumerate(LSET.items()):
+            ys = [st.fmean(v) if (v := R.at_layer(m, c, b, l, seeds=seeds)) else np.nan for l in LAYERS]
+            any_layer |= not all(np.isnan(ys))
+            ax.plot(LAYERS, ys, marker="o", ms=3.5, lw=1.6 if m == "mars" else 1.1,
+                    color="#2e75b6" if m == "mars" else ("0.35" if m == "mahalanobis" else "0.65"), label=MNAME[m])
+        ax.set_title(BNAME[b], fontsize=10); ax.set_xlabel("input layer"); ax.set_xticks(LAYERS)
+        ax.grid(color="0.92")
+    axes[0].set_ylabel("AUROC (%)"); axes[0].legend(fontsize=8, frameon=False)
+    fig.tight_layout()
+    if any_layer:
+        fig.savefig(out_dir / "fig_layers.png", dpi=200); made.append("fig_layers.png")
+    plt.close(fig)
     return made
 
 
@@ -611,16 +699,17 @@ def main() -> None:
     s1, l1, rows1 = label_fix(R, Path(args.logs), res_dir)
     s2, l2, grid = norm_audit(R, None)
     s2b, l2b = audit_backbones(R)
+    s6, l6 = layer_sweep(R)
     s3, l3 = spectrum(res_dir, R)
     s4, l4 = wilcoxon(R)
     s5, l5 = backbones(R)
     summary.update({"label_fix": s1, "norm_audit": s2, "audit_backbones": s2b, "spectrum": s3, "wilcoxon": s4,
-                    "backbones": s5})
+                    "backbones": s5, "layers": s6})
     # the full audit grid, for the PDF report: std_on is the setting actually used, not "flipped"
     s2["grid"] = [{"method": m, "benchmark": b, "cache": c,
                    "std_on": (m in ("mars", "ae")) != bool(f), "auroc_values": v}
                   for (m, b, c, f), v in grid.items() if v]
-    md += l1 + l2 + l2b + l3 + l4 + l5
+    md += l1 + l2 + l2b + l3 + l4 + l5 + l6
     made = figures(R, grid, res_dir, out_dir)
     md += ["## Figures", ""] + [f"- `results/contribution/{f}`" for f in made] + [""]
     (out_dir / "summary.md").write_text("\n".join(md))
