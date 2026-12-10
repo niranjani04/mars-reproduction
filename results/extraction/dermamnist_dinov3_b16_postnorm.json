@@ -1,0 +1,1 @@
+{"dataset":"dermamnist","backbone":"dinov3_b16","cache":"postnorm","exit_code":0,"wall_seconds":477,"bytes":369233788,"job":"364514","node":"gpu-node","start":1796930802,"end":1796931279,"log":"$HOME/mars-repro/logs/extract_dermamnist_dinov3_b16_postnorm_364514.log"}

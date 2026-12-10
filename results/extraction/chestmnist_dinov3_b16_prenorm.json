@@ -1,1 +1,1 @@
-{"dataset":"chestmnist","backbone":"dinov3_b16","cache":"prenorm","exit_code":1,"wall_seconds":164,"bytes":0,"job":"364514","node":"gpu-node","start":1796929678,"end":1796929842,"log":"$HOME/mars-repro/logs/extract_chestmnist_dinov3_b16_prenorm_364514.log"}
+{"dataset":"chestmnist","backbone":"dinov3_b16","cache":"prenorm","exit_code":0,"wall_seconds":575,"bytes":4133640928,"job":"364678","node":"gpu-node","start":1796931639,"end":1796932214,"log":"$HOME/mars-repro/logs/mars-extract1_364678.log"}

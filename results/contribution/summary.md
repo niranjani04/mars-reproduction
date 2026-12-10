@@ -118,10 +118,10 @@ AUROC %, seeds 0–2. MaRS pre-norm, Mahalanobis++ post-norm (paper protocol).
 | vit_b16 | Dermatoscopy (semantic) | 60.54 ± 1.33 | 58.51 | — | +2.04 |
 | dinov3_s16 | Chest X-ray (covariate) | 98.67 ± 0.06 | 98.05 | 98.07 | +0.61 |
 | dinov3_s16 | Dermatoscopy (semantic) | 54.95 ± 2.59 | 53.61 | — | +1.35 |
-| dinov3_b16 | Chest X-ray (covariate) | not run | not run | | |
-| dinov3_b16 | Dermatoscopy (semantic) | not run | not run | | |
+| dinov3_b16 | Chest X-ray (covariate) | 97.85 ± 0.09 | 96.03 | 96.03 | +1.82 |
+| dinov3_b16 | Dermatoscopy (semantic) | 54.21 ± 2.11 | 47.33 | — | +6.88 |
 
-**H10 (MaRS ≥ Mahalanobis++ on chest for every backbone run):** SUPPORTED (3 backbones).
+**H10 (MaRS ≥ Mahalanobis++ on chest for every backbone run):** SUPPORTED (4 backbones).
 
 ## Figures
 
