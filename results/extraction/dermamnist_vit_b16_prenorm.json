@@ -1,0 +1,1 @@
+{"dataset":"dermamnist","backbone":"vit_b16","cache":"prenorm","exit_code":0,"wall_seconds":1375,"bytes":369233788,"job":"364510","node":"gpu-node","start":1796922476,"end":1796923851,"log":"$HOME/mars-repro/logs/extract_dermamnist_vit_b16_prenorm_364510.log"}

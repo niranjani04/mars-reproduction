@@ -1,0 +1,1 @@
+{"dataset":"pneumoniamnist","backbone":"vit_b16","cache":"postnorm","exit_code":0,"wall_seconds":802,"bytes":215899776,"job":"364510","node":"gpu-node","start":1796923851,"end":1796924653,"log":"$HOME/mars-repro/logs/extract_pneumoniamnist_vit_b16_postnorm_364510.log"}

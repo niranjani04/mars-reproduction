@@ -1,0 +1,1 @@
+{"dataset":"chestmnist","backbone":"dinov3_s16","cache":"postnorm","exit_code":0,"wall_seconds":8146,"bytes":2067045088,"job":"364512","node":"gpu-node","start":1796922053,"end":1796930199,"log":"$HOME/mars-repro/logs/extract_chestmnist_dinov3_s16_postnorm_364512.log"}

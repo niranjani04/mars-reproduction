@@ -1,0 +1,1 @@
+{"dataset":"pneumoniamnist","backbone":"dinov3_s16","cache":"postnorm","exit_code":0,"wall_seconds":805,"bytes":107961984,"job":"364512","node":"gpu-node","start":1796924168,"end":1796924973,"log":"$HOME/mars-repro/logs/extract_pneumoniamnist_dinov3_s16_postnorm_364512.log"}

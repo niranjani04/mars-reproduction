@@ -174,7 +174,449 @@
         "derma_semantic/prenorm": 5.167840082893065,
         "derma_semantic/postnorm": 6.33161477151247
       }
-    }
+    },
+    "grid": [
+      {
+        "method": "mars",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          93.91707094487461,
+          93.96445456139931,
+          94.10509141523322
+        ]
+      },
+      {
+        "method": "mars",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          84.37404144375391,
+          79.91786341133785,
+          83.97854295928352
+        ]
+      },
+      {
+        "method": "mars",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          93.3500478210562,
+          93.41417534043885,
+          93.52591087721575
+        ]
+      },
+      {
+        "method": "mars",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          88.34643676605056,
+          84.02252268920031,
+          86.48626907175415
+        ]
+      },
+      {
+        "method": "ae",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          92.81685289161446,
+          92.93175418496259,
+          93.60427080871159
+        ]
+      },
+      {
+        "method": "ae",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          90.90243605039169,
+          92.11926254791905,
+          91.80907521428578
+        ]
+      },
+      {
+        "method": "ae",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          91.94872688202358,
+          92.27277025922297,
+          92.74343025266856
+        ]
+      },
+      {
+        "method": "ae",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          91.21446924687395,
+          91.9624825606438,
+          91.56579531966823
+        ]
+      },
+      {
+        "method": "mahalanobis",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          93.26556515444214
+        ]
+      },
+      {
+        "method": "mahalanobis",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          89.31578319065919
+        ]
+      },
+      {
+        "method": "mahalanobis",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          93.08675364128757,
+          93.08675364128757,
+          93.08675364128757
+        ]
+      },
+      {
+        "method": "mahalanobis",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          88.82684872893098
+        ]
+      },
+      {
+        "method": "pca_residual",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          92.63611408744725
+        ]
+      },
+      {
+        "method": "pca_residual",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          86.09838980161865
+        ]
+      },
+      {
+        "method": "pca_residual",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          92.89857078802125,
+          92.89857078802125,
+          92.89857078802125
+        ]
+      },
+      {
+        "method": "pca_residual",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          85.55861765428487
+        ]
+      },
+      {
+        "method": "knn",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          90.9070168580159
+        ]
+      },
+      {
+        "method": "knn",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          83.59816786253079
+        ]
+      },
+      {
+        "method": "knn",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          90.5494203432019,
+          90.5494203432019,
+          90.5494203432019
+        ]
+      },
+      {
+        "method": "knn",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          82.97420514844903
+        ]
+      },
+      {
+        "method": "mahalanobis_fixed",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          93.27066198938245
+        ]
+      },
+      {
+        "method": "mahalanobis_fixed",
+        "benchmark": "chest_cs",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          89.36202775973207
+        ]
+      },
+      {
+        "method": "mahalanobis_fixed",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          93.09216387997398
+        ]
+      },
+      {
+        "method": "mahalanobis_fixed",
+        "benchmark": "chest_cs",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          88.87479287421004
+        ]
+      },
+      {
+        "method": "mars",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          54.799890970881115,
+          57.35729074238392,
+          56.66701463193973
+        ]
+      },
+      {
+        "method": "mars",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          51.50335496517447,
+          50.86875329842082,
+          53.47109858436128
+        ]
+      },
+      {
+        "method": "mars",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          53.28798185941043,
+          55.39273680486687,
+          55.04390161861846
+        ]
+      },
+      {
+        "method": "mars",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          55.209330108855134,
+          49.660443887700005,
+          51.277467508742625
+        ]
+      },
+      {
+        "method": "ae",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          50.24850519918112,
+          52.84606596261694,
+          50.22610493472752
+        ]
+      },
+      {
+        "method": "ae",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          52.84345622306894,
+          54.00740006147387,
+          53.31291937064682
+        ]
+      },
+      {
+        "method": "ae",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          47.207868654708264,
+          50.1207729468599,
+          47.401134366790195
+        ]
+      },
+      {
+        "method": "ae",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          44.40645823546811,
+          45.27434162070625,
+          44.60726319513313
+        ]
+      },
+      {
+        "method": "mahalanobis",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          56.021104093811424
+        ]
+      },
+      {
+        "method": "mahalanobis",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          61.56390092268791
+        ]
+      },
+      {
+        "method": "mahalanobis",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          57.243042144393996,
+          57.243042144393996,
+          57.243042144393996
+        ]
+      },
+      {
+        "method": "mahalanobis",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          61.62015530850022
+        ]
+      },
+      {
+        "method": "pca_residual",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          55.94455173373698
+        ]
+      },
+      {
+        "method": "pca_residual",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          60.413948187970846
+        ]
+      },
+      {
+        "method": "pca_residual",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          57.24840660902042,
+          57.24840660902042,
+          57.24840660902042
+        ]
+      },
+      {
+        "method": "pca_residual",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          60.6194651773753
+        ]
+      },
+      {
+        "method": "knn",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": false,
+        "auroc_values": [
+          55.37867320841381
+        ]
+      },
+      {
+        "method": "knn",
+        "benchmark": "derma_semantic",
+        "cache": "prenorm",
+        "std_on": true,
+        "auroc_values": [
+          61.519680335902486
+        ]
+      },
+      {
+        "method": "knn",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": false,
+        "auroc_values": [
+          57.42456402850996,
+          57.42456402850996,
+          57.42456402850996
+        ]
+      },
+      {
+        "method": "knn",
+        "benchmark": "derma_semantic",
+        "cache": "postnorm",
+        "std_on": true,
+        "auroc_values": [
+          61.404706810260336
+        ]
+      }
+    ]
   },
   "spectrum": {
     "chest_cs/prenorm": {
@@ -562,6 +1004,70 @@
       ],
       "maha_fixed": [],
       "diff": -0.9683100293257425
+    },
+    "vit_b16/chest_cs": {
+      "mars": [
+        94.09406831429044,
+        94.08801801236429,
+        94.0356881083181
+      ],
+      "maha": [
+        92.01912910420195,
+        92.01912910420195,
+        92.01912910420195
+      ],
+      "maha_fixed": [
+        92.01909975218948,
+        92.01909975218948,
+        92.01909975218948
+      ],
+      "diff": 2.053462374122333
+    },
+    "vit_b16/derma_semantic": {
+      "mars": [
+        61.46487580539463,
+        59.01360544217687,
+        61.14692253713079
+      ],
+      "maha": [
+        58.506591042213984,
+        58.506591042213984,
+        58.506591042213984
+      ],
+      "maha_fixed": [],
+      "diff": 2.035210219353445
+    },
+    "dinov3_s16/chest_cs": {
+      "mars": [
+        98.60852997508943,
+        98.66171866221026,
+        98.72679680806142
+      ],
+      "maha": [
+        98.05195806139008,
+        98.05195806139008,
+        98.05195806139008
+      ],
+      "maha_fixed": [
+        98.06926438668062,
+        98.06926438668062,
+        98.06926438668062
+      ],
+      "diff": 0.613723753730298
+    },
+    "dinov3_s16/derma_semantic": {
+      "mars": [
+        52.03342206447796,
+        56.97829856580313,
+        55.84958621129612
+      ],
+      "maha": [
+        53.607239997448254,
+        53.607239997448254,
+        53.607239997448254
+      ],
+      "maha_fixed": [],
+      "diff": 1.3465289497441475
     },
     "H10": "SUPPORTED"
   }

@@ -1,0 +1,23 @@
+{
+  "rule": "label = 1 if any of the 14 ChestMNIST findings is present else 0",
+  "caches": {
+    "postnorm": {
+      "path": "$MARS_ASSETS/embeddings_postnorm_binlabel",
+      "train": {
+        "n": 78468,
+        "fraction_any_finding": 0.459588622113473,
+        "old_fraction_ones": 0.05031350359382169
+      },
+      "val": {
+        "n": 11219,
+        "fraction_any_finding": 0.4581513503877351,
+        "old_fraction_ones": 0.048489170157768074
+      },
+      "test": {
+        "n": 22433,
+        "fraction_any_finding": 0.46828333259038024,
+        "old_fraction_ones": 0.05318058217804128
+      }
+    }
+  }
+}

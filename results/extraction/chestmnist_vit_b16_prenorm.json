@@ -1,0 +1,1 @@
+{"dataset":"chestmnist","backbone":"vit_b16","cache":"prenorm","exit_code":0,"wall_seconds":7885,"bytes":4133640928,"job":"364510","node":"gpu-node","start":1796921786,"end":1796929671,"log":"$HOME/mars-repro/logs/extract_chestmnist_vit_b16_prenorm_364510.log"}

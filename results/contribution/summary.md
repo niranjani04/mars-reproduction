@@ -114,17 +114,18 @@ AUROC %, seeds 0–2. MaRS pre-norm, Mahalanobis++ post-norm (paper protocol).
 |---|---|---|---|---|---|
 | vit_s16 | Chest X-ray (covariate) | 94.00 ± 0.10 | 93.09 | 93.09 | +0.91 |
 | vit_s16 | Dermatoscopy (semantic) | 56.27 ± 1.32 | 57.24 | — | -0.97 |
-| vit_b16 | Chest X-ray (covariate) | not run | not run | | |
-| vit_b16 | Dermatoscopy (semantic) | not run | not run | | |
-| dinov3_s16 | Chest X-ray (covariate) | not run | not run | | |
-| dinov3_s16 | Dermatoscopy (semantic) | not run | not run | | |
+| vit_b16 | Chest X-ray (covariate) | 94.07 ± 0.03 | 92.02 | 92.02 | +2.05 |
+| vit_b16 | Dermatoscopy (semantic) | 60.54 ± 1.33 | 58.51 | — | +2.04 |
+| dinov3_s16 | Chest X-ray (covariate) | 98.67 ± 0.06 | 98.05 | 98.07 | +0.61 |
+| dinov3_s16 | Dermatoscopy (semantic) | 54.95 ± 2.59 | 53.61 | — | +1.35 |
 | dinov3_b16 | Chest X-ray (covariate) | not run | not run | | |
 | dinov3_b16 | Dermatoscopy (semantic) | not run | not run | | |
 
-**H10 (MaRS ≥ Mahalanobis++ on chest for every backbone run):** SUPPORTED (1 backbones).
+**H10 (MaRS ≥ Mahalanobis++ on chest for every backbone run):** SUPPORTED (3 backbones).
 
 ## Figures
 
 - `results/contribution/fig_label_fix.png`
 - `results/contribution/fig_norm_audit.png`
 - `results/contribution/fig_residual_spectrum.png`
+- `results/contribution/fig_backbones.png`
