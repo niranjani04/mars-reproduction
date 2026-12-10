@@ -68,7 +68,9 @@ def load_runs(output_root: Path) -> list[dict]:
         (method_key, metrics), = payload.items()
         runs.append({
             "method": cfg["method"],
-            "cache": cache_of(cfg),
+            # a non-default --normalize gets its own cache label so it never mixes with the default runs
+            "cache": cache_of(cfg) + ("" if cfg.get("normalize") in (None, cfg["method"] in ("ae", "mars"))
+                                      else ("_std" if cfg.get("normalize") else "_nostd")),
             "benchmark": benchmark_of(cfg),
             "backbone": cfg["backbone"],
             "layer": cfg["layer"],
