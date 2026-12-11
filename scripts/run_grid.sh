@@ -63,7 +63,7 @@ for cache in $CACHES; do
         log="$REPO/logs/runs/${tag}.log"
         t0=$(date +%s)
         # shellcheck disable=SC2046
-        "$UV" run main.py --cache_path "$ASSETS/embeddings_${cache}" \
+        "$UV" run ${MAIN:-main.py} --cache_path "$ASSETS/embeddings_${cache}" \
           --output_path "$ASSETS/output/${cache}${OUT_TAG}" --backbone "$BACKBONE" \
           --method "$method" --seed "$seed" --layer "$LAYER" $(bench_args "$bench") $EXTRA > "$log" 2>&1
         rc=$?
