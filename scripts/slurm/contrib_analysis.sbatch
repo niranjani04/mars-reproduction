@@ -2,7 +2,6 @@
 # After Experiments 1 and 2: residual-space analysis (Experiment 3), then all contribution tables/verdicts/figures
 # (Experiments 1-5, whatever is on disk), then the reproduction tables. Re-run any time; it only reads results.
 #SBATCH --job-name=mars-analysis
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=24G

@@ -5,7 +5,6 @@
 #   3. ChestMNIST label characterisation
 #   4. regenerate results tables (main table stays at seeds 0-2)
 #SBATCH --job-name=mars-checks
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

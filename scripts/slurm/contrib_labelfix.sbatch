@@ -5,7 +5,6 @@
 #   3. MSP/ODIN/ViM, original labels (control) and fixed labels, seeds 0-9 (post-norm, paper protocol)
 #   4. Mahalanobis++ with fixed labels: post-norm (paper protocol) + pre-norm and --normalize variants
 #SBATCH --job-name=mars-labelfix
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

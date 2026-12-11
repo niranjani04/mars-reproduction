@@ -2,7 +2,6 @@
 # Step 2: download the three 224px MedMNIST datasets, then measure vit_s16 extraction
 # throughput on the first 4096 chestmnist train images (upstream code path, upstream defaults).
 #SBATCH --job-name=mars-prep
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

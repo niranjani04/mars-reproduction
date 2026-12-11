@@ -4,7 +4,6 @@
 # Seeds 0-2 for mars/ae (seed-dependent), seed 0 for the deterministic methods. Existing results are skipped.
 # Flipped runs write to output/<cache>_nostd (mars/ae, --no-normalize) or output/<cache>_std (baselines, --normalize).
 #SBATCH --job-name=mars-normaudit
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=24G

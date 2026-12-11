@@ -3,7 +3,6 @@
 # OpenMIBOOD scripts unchanged (repo cloned at $OMB, commit logged). The 553 MIDOG++ figshare
 # files are fetched in parallel with curl first; download_midog.py skips files that exist.
 #SBATCH --job-name=midog-prep
-#SBATCH --partition=gpu
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=12:00:00

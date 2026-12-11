@@ -2,7 +2,6 @@
 # Experiment 6 (PREREGISTRATION.md, Amendment 1): input-layer sweep, ViT-S/16, both benchmarks.
 # MaRS and AE (pre-norm, default standardisation) seeds 0-2; Mahalanobis++ (post-norm) once. Layer 11 = existing runs.
 #SBATCH --job-name=mars-layers
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=24G

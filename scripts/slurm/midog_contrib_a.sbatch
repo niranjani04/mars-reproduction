@@ -2,7 +2,6 @@
 # PREREGISTRATION Amendment 2, part A (ViT-S/16): std audit on MIDOG, layer sweep L0-10, residual spectrum
 # on MIDOG + FNAC2019 (paper Fig. 2 setting). Existing results are skipped by run_grid.sh.
 #SBATCH --job-name=midog-contrib-a
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G

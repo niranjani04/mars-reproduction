@@ -4,7 +4,6 @@
 # output dir so the autoencoder is trained from scratch (no --load_projection reuse), then a
 # field-by-field comparison with the existing result. Reuses the existing embedding caches.
 #SBATCH --job-name=mars-freshclone
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

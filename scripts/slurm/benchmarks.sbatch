@@ -3,7 +3,6 @@
 # MaRS on the pre-norm cache, baselines on the post-norm cache, seeds 0 1 2, last layer.
 # Order follows the plan; the second baseline tier runs only after the first finishes.
 #SBATCH --job-name=mars-bench
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

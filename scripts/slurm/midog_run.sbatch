@@ -3,7 +3,6 @@
 # ViT-S/16, last layer; MaRS on pre-norm, the 8 baselines on post-norm; seeds 0-2; 11 OOD splits.
 # Needs the data prepared by midog_prepare.sbatch.
 #SBATCH --job-name=midog-run
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G

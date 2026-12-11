@@ -3,7 +3,6 @@
 # Used when a parallel extraction in extract_all.sbatch ran out of GPU memory (dinov3_b16 chest pre-norm, 10 Dec).
 # Submit with: sbatch --export=ALL,BACKBONE=dinov3_b16,DS=chestmnist,CACHE=prenorm extract_one.sbatch
 #SBATCH --job-name=mars-extract1
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=40G

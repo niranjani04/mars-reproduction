@@ -2,7 +2,6 @@
 # PREREGISTRATION Amendment 2, part B: MIDOG features for vit_b16, dinov3_s16, dinov3_b16 (one at a time),
 # then the Exp 2 standardisation grid (which includes the paper-protocol MaRS and Mahalanobis++ runs).
 #SBATCH --job-name=midog-contrib-b
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G

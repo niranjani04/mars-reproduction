@@ -5,7 +5,6 @@
 # one after another, stop without extracting and leave a note asking for a go-ahead.
 # Three lanes run concurrently on the one GPU: chest pre-norm | chest post-norm | the four small ones.
 #SBATCH --job-name=mars-extract
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

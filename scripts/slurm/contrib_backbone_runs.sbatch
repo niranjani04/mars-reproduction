@@ -3,7 +3,6 @@
 # for $BACKBONE, after its caches are extracted. Also Mahalanobis++ with the fixed chest labels.
 # Submit with: sbatch --dependency=afterok:<extract job> --export=ALL,BACKBONE=vit_b16 contrib_backbone_runs.sbatch
 #SBATCH --job-name=mars-bbruns
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
