@@ -4,6 +4,7 @@
 # result file or an AE checkpoint (upstream paths encode neither the cache nor --normalize).
 # Skips any run whose result JSON already exists, so the grid can be resumed.
 #
+# MIDOG: benchmark names midog_<split> (e.g. midog_1b, midog_fnac2019); set MARS_OPENMIBOOD_ROOT.
 # Usage: run_grid.sh --caches "prenorm" --methods "mars" [--benchmarks "chest_cs derma_semantic"]
 #                    [--seeds "0 1 2"] [--layer -1] [--backbone vit_s16]
 #                    [--out_tag _flipnorm --extra "--no-normalize"]
@@ -36,6 +37,7 @@ bench_args () {
   case $1 in
     chest_cs)       echo "--train_dataset chestmnist --test_dataset pneumoniamnist";;
     derma_semantic) echo "--train_dataset dermamnist --test_dataset dermamnist --exclude_classes 4 5";;
+    midog_*)        echo "--train_dataset midog --test_dataset midog --midog_test_split test_${1}";;  # added 11 Dec
     *) echo "UNKNOWN"; return 1;;
   esac
 }
@@ -44,6 +46,7 @@ result_path () {  # cache method bench seed
   local train test L=$LAYER
   [[ $L -lt 0 ]] && L=11
   case $3 in chest_cs) train=chestmnist; test=pneumoniamnist;; derma_semantic) train=dermamnist; test=dermamnist;; esac
+  [[ $3 == midog_* ]] && { train=midog; test=test-test_$3; echo "$ASSETS/output/$1${OUT_TAG}/$BACKBONE/$train/$2/${test}_layer-${L}_seed-${4}.json"; return; }
   echo "$ASSETS/output/$1${OUT_TAG}/$BACKBONE/$train/$2/test-${test}_layer-${L}_seed-${4}.json"
 }
 

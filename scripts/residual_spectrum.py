@@ -29,14 +29,17 @@ sys.path.insert(0, str(REPO / "mars"))
 
 from main import build_parser, build_ood_config, resolve_normalize  # noqa: E402
 from src.constants import NUM_LAYERS  # noqa: E402
-from src.data.utils import _load_embedding_splits, compute_normalization, exclude_classes  # noqa: E402
+from src.data.utils import _load_embedding_midog, _load_embedding_splits, compute_normalization, exclude_classes  # noqa: E402
 from src.ood_detectors import OODEmbeddingData, build_detector  # noqa: E402
 from src.utils import seed_everything  # noqa: E402
 
 BENCH = {
     "chest_cs": ["--train_dataset", "chestmnist", "--test_dataset", "pneumoniamnist"],
     "derma_semantic": ["--train_dataset", "dermamnist", "--test_dataset", "dermamnist", "--exclude_classes", "4", "5"],
+    # added 11 Dec: the paper's own Fig. 2 setting (MIDOG ID, FNAC2019 OOD); not in the default list
+    "midog_fnac2019": ["--train_dataset", "midog", "--test_dataset", "midog", "--midog_test_split", "test_midog_fnac2019"],
 }
+DEFAULT_BENCH = ["chest_cs", "derma_semantic"]
 
 
 def auroc(id_score: np.ndarray, ood_score: np.ndarray) -> float:
@@ -52,7 +55,10 @@ def residuals(bench: str, cache: str, seed: int, assets: Path, backbone: str, lo
     args.normalize = resolve_normalize(args)
     seed_everything(seed=args.seed)
     args.layer = NUM_LAYERS[args.backbone.split("_")[1][0]] - 1
-    tr, va, te, ood = _load_embedding_splits(args)
+    if args.train_dataset == "midog":
+        tr, va, te, ood = _load_embedding_midog(args, args.midog_test_split)
+    else:
+        tr, va, te, ood = _load_embedding_splits(args)
     if args.exclude_classes:
         tr, va, te, ood = exclude_classes(tr, va, te, ood, args.exclude_classes)
     if args.normalize:
@@ -106,7 +112,7 @@ def main() -> None:
     p.add_argument("--assets", default="$MARS_ASSETS")
     p.add_argument("--backbone", default="vit_s16")
     p.add_argument("--caches", nargs="+", default=["prenorm", "postnorm"])
-    p.add_argument("--benchmarks", nargs="+", default=list(BENCH))
+    p.add_argument("--benchmarks", nargs="+", default=DEFAULT_BENCH)
     p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     p.add_argument("--out_dir", default=str(REPO / "results" / "residual_spectrum"))
     args = p.parse_args()

@@ -139,3 +139,21 @@ Layer choice is reported three ways:
 - **H13:** with every method at its own oracle layer, MaRS's margin over Mahalanobis++ is at least its layer-11
   margin on chest X-ray (i.e. layer choice does not help the baseline more than it helps MaRS).
 
+
+### Amendment 2 (11 Dec 2026, after the MIDOG reproduction, before the runs below)
+
+The MIDOG reproduction (`results/midog/summary.md`, paper protocol) is already known. The contribution
+experiments are now repeated on MIDOG's 11 test splits (ViT-S/16 unless stated). Columns as in Table 1:
+covariate (1b, 1c), near (2–7), far (CCAgT, FNAC2019), each the mean over its splits.
+
+- **Experiment 1 on MIDOG (label fix): not applicable.** MIDOG labels are read as integers from the OpenMIBOOD
+  split files (`src/data/midog.py`, three classes 0/1/2, all present in train), with no flattening; the chest
+  defect cannot occur. Nothing is run.
+- **Experiment 2/2b on MIDOG (exploratory).** The same standardisation grid, all four backbones.
+- **Experiment 5 on MIDOG (exploratory).** MaRS vs Mahalanobis++ per backbone, paper protocol.
+- **Experiment 3 on MIDOG + FNAC2019, the paper's own Fig. 2 setting.**
+  - **H14:** the residual covariance is anisotropic (k90 < D/3) and the low-variance/high-variance ρ ratio is
+    ≥ 1.3 (paper: 1.64), on pre-norm features, mean over seeds 0–2.
+- **Experiment 6 on MIDOG.** Layers 0–10 added (layer 11 exists).
+  - **H15:** MaRS at the layer chosen on chest X-ray + dermatoscopy (best mean AUROC over the two, no MIDOG data
+    used) is at least as good as layer-11 MaRS on each of the three MIDOG columns.
