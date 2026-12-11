@@ -21,6 +21,10 @@ We reproduce **MaRS** (Di Salvo, Doerrich, Ledig, *MaRS: Robust OOD Detection vi
 
 Hypotheses were committed in [`PREREGISTRATION.md`](PREREGISTRATION.md) before each set of runs: 15 predictions, of which 7 held, 3 held in part and 5 were wrong. All are reported as written. Every departure from the paper or upstream code is listed in [`DEVIATIONS.md`](DEVIATIONS.md).
 
+## Use of AI assistance
+
+Claude Code (Anthropic) was used throughout this project to help write the analysis scripts, Slurm jobs and report generator, to run and monitor the experiments, and to draft text, including the pre-registration and parts of the report. All numbers come from the committed result files and none is typed by hand. The author is responsible for the content.
+
 ## Layout
 
 | Path | Contents |
