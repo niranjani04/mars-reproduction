@@ -157,3 +157,24 @@ covariate (1b, 1c), near (2–7), far (CCAgT, FNAC2019), each the mean over its 
 - **Experiment 6 on MIDOG.** Layers 0–10 added (layer 11 exists).
   - **H15:** MaRS at the layer chosen on chest X-ray + dermatoscopy (best mean AUROC over the two, no MIDOG data
     used) is at least as good as layer-11 MaRS on each of the three MIDOG columns.
+
+
+### Amendment 3 (11 Dec 2026, after Experiment 6 and its MIDOG repeat, before the runs below)
+
+**Experiment 7: same-layer MaRS.** Upstream's autoencoder always reconstructs the layer-11 CLS token, so in
+Experiment 6 "MaRS at layer l" scored the error of predicting layer 11 from layer l, and the residual stayed in
+layer-11 space. Experiment 7 makes the autoencoder read *and* reconstruct layer l, so the residual and its
+Mahalanobis score live in layer-l space. Upstream code is not modified: a wrapper
+(`scripts/main_samelayer.py`) copies layer l into the last-layer slot of the loaded embeddings before
+upstream `main.py` runs. Everything else is the paper protocol: ViT-S/16, pre-norm cache, standardisation on,
+seeds 0–2, layers 0–10 (at layer 11 the two variants are identical), on chest X-ray, dermatoscopy and the 11
+MIDOG splits (columns as in Amendment 2). Outputs go to a separate output tree (`prenorm_samelayer`).
+
+Layer choice as in Amendment 1. *Transfer*: chest uses the layer best on dermatoscopy and vice versa; MIDOG uses
+the layer with the best mean over chest and dermatoscopy. Mahalanobis++ values are the existing Experiment 6
+results.
+
+- **H16:** same-layer MaRS at the transfer-selected layer beats layer-11 MaRS by ≥ 1 AUROC point on at least
+  one of the five columns (chest, dermatoscopy, MIDOG covariate / near / far).
+- **H17:** with each method at its own oracle layer, same-layer MaRS is at least as good as Mahalanobis++ on
+  chest X-ray and on MIDOG covariate (i.e. the residual step still adds something once the layer is good).
