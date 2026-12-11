@@ -23,7 +23,7 @@ Hypotheses were committed in [`PREREGISTRATION.md`](PREREGISTRATION.md) before e
 
 ## Use of AI assistance
 
-Claude Code (Anthropic) was used throughout this project to help write the analysis scripts, Slurm jobs and report generator, to run and monitor the experiments. All numbers come from the committed result files and none is typed by hand. The author is responsible for the content.
+Claude Code (Anthropic) was used throughout this project to help write the analysis scripts, Slurm jobs and report generator, and to run and monitor the experiments. All numbers come from the committed result files and none is typed by hand. The author is responsible for the content.
 
 ## Layout
 
