@@ -38,3 +38,7 @@ Hypotheses were committed in [`PREREGISTRATION.md`](PREREGISTRATION.md) before e
    - The runs used one RTX 5000 Ada (32 GB) on a Slurm cluster.
    - MIDOG data comes from the [OpenMIBOOD](https://github.com/remic-othr/OpenMIBOOD) download scripts; set `MARS_OPENMIBOOD_ROOT` to point at it.
 3. `contrib_analysis.sbatch` rebuilds every table and the PDF from the result files.
+
+**Paths.** Scripts read the data/output location from the `MARS_ASSETS` environment variable (e.g. `export MARS_ASSETS=/path/to/mars-assets`), and Slurm logs go to `logs/` under the directory you submit from (the repo root). Paths in the committed result files are written as `$MARS_ASSETS/...` and `$HOME/...`.
+
+**Commit history.** The history was rewritten on 11 December 2026 to remove machine-specific paths. Author and commit dates are unchanged, so the pre-registration still precedes the runs it covers. Commit hashes quoted in the documents refer to the original history; [`COMMIT_MAP.txt`](COMMIT_MAP.txt) maps them to the current ones.

@@ -8,6 +8,7 @@ mean; this script reports that distribution and the paper value's position in it
 """
 
 from __future__ import annotations
+import os
 
 import argparse
 import csv
@@ -25,7 +26,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--output_root", default="$MARS_ASSETS/output")
+    p.add_argument("--output_root", default=os.path.expandvars("$MARS_ASSETS/output"))
     p.add_argument("--methods", nargs="+", default=["mars", "ae"])
     p.add_argument("--benchmark", default="derma_semantic")
     p.add_argument("--layer", type=int, default=11)

@@ -11,6 +11,7 @@ Every verdict uses the decision rule written in PREREGISTRATION.md; nothing is t
 """
 
 from __future__ import annotations
+import os
 
 import argparse
 import csv
@@ -680,7 +681,7 @@ def figures(R: Runs, grid, res_dir: Path, out_dir: Path):
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--output_root", default="$MARS_ASSETS/output")
+    p.add_argument("--output_root", default=os.path.expandvars("$MARS_ASSETS/output"))
     p.add_argument("--results_dir", default=str(REPO / "results"))
     p.add_argument("--logs", default=str(REPO / "logs" / "runs"))
     args = p.parse_args()

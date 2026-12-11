@@ -14,6 +14,7 @@ Writes results/residual_spectrum/<bench>_<cache>_s<seed>.npz/.json and summary.j
 """
 
 from __future__ import annotations
+import os
 
 import argparse
 import json
@@ -109,7 +110,7 @@ def analyse(r_tr, r_id, r_ood) -> tuple[dict, dict]:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--assets", default="$MARS_ASSETS")
+    p.add_argument("--assets", default=os.path.expandvars("$MARS_ASSETS"))
     p.add_argument("--backbone", default="vit_s16")
     p.add_argument("--caches", nargs="+", default=["prenorm", "postnorm"])
     p.add_argument("--benchmarks", nargs="+", default=DEFAULT_BENCH)

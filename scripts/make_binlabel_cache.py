@@ -14,6 +14,7 @@ Checks before writing (any failure aborts):
 """
 
 from __future__ import annotations
+import os
 
 import argparse
 import json
@@ -26,7 +27,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--assets", default="$MARS_ASSETS")
+    p.add_argument("--assets", default=os.path.expandvars("$MARS_ASSETS"))
     p.add_argument("--backbone", default="vit_s16")
     p.add_argument("--caches", nargs="+", default=["prenorm", "postnorm"])
     p.add_argument("--out", default=str(REPO / "results" / "label_fix" / "binlabel_cache.json"))

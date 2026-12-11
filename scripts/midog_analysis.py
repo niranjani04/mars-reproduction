@@ -8,6 +8,7 @@ test_midog_{2,3,4,5,6a,6b,7}; far-OOD = test_midog_{ccagt,fnac2019}. A column va
 its splits; the paper does not say how it aggregates splits, so this is our assumption.
 Paper's dagger: paired Wilcoxon MaRS vs Mahalanobis++ over 3 seeds x 5 columns (15 pairs).
 """
+import os
 import argparse
 import csv
 import json
@@ -50,7 +51,7 @@ def per_seed(out: Path, method: str, cache: str, col: str, seed: int, key: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--output_root", default="$MARS_ASSETS/output")
+    ap.add_argument("--output_root", default=os.path.expandvars("$MARS_ASSETS/output"))
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[1]))
     a = ap.parse_args()
     out, repo = Path(a.output_root), Path(a.repo)

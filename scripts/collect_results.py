@@ -16,6 +16,7 @@ no transcribed value are written as "not reported". Nothing is estimated.
 """
 
 from __future__ import annotations
+import os
 
 import argparse
 import csv
@@ -174,7 +175,7 @@ def markdown(rows, extraction) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--output_root", default="$MARS_ASSETS/output")
+    p.add_argument("--output_root", default=os.path.expandvars("$MARS_ASSETS/output"))
     p.add_argument("--results_dir", default=str(REPO / "results"))
     p.add_argument("--expected", default="default", choices=sorted(EXPECTED))
     p.add_argument("--backbone", default="vit_s16")

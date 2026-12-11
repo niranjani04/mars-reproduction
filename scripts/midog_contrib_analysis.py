@@ -9,6 +9,7 @@ results/midog/contribution.md and contribution.json. Same definitions as scripts
     the four settings chosen on test data (*best*, an upper bound for everyone)
   - a MIDOG column value is the mean over its splits; seeds 0-2 for MaRS/AE, seed 0 for deterministic methods
 """
+import os
 import argparse
 import json
 import statistics as st
@@ -63,7 +64,7 @@ def medmnist_layer(out: Path, m, cache, layer, seeds):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--output_root", default="$MARS_ASSETS/output")
+    ap.add_argument("--output_root", default=os.path.expandvars("$MARS_ASSETS/output"))
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[1]))
     a = ap.parse_args()
     out, repo = Path(a.output_root), Path(a.repo)
