@@ -1,0 +1,22 @@
+{
+  "benchmark": "midog_fnac2019",
+  "cache": "prenorm",
+  "seed": 1,
+  "backbone": "vit_s16",
+  "ckpt": "$MARS_ASSETS/output/prenorm/vit_s16/midog/mars/mars_mse_sgd_0.001_e50_s1/ckpts/projection_layer11_seed1.pt",
+  "ckpt_reused": true,
+  "dim": 384,
+  "k90": 128,
+  "k90_fraction": 0.3333333333333333,
+  "anisotropic_lt_one_third": false,
+  "rho_mean_high": 2.8298681458021187,
+  "rho_mean_low": 4.8235147476316484,
+  "rho_ratio_low_over_high": 1.7045015877460383,
+  "auroc_mars_full": 0.9995610956917407,
+  "auroc_mars_high_subspace": 0.9974831912371801,
+  "auroc_mars_low_subspace": 0.9996501487397934,
+  "auroc_l2": 0.9986748058325505,
+  "n_train": 1896,
+  "n_id_test": 251,
+  "n_ood": 1879
+}
