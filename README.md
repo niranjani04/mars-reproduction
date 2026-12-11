@@ -1,0 +1,40 @@
+# Reproducing MaRS, plus four checks of the comparison
+
+Course project, *Deep Learning in Biomedicine and Personalized Medicine* (MBZUAI, Fall 2026).
+
+We reproduce **MaRS** (Di Salvo, Doerrich, Ledig, *MaRS: Robust OOD Detection via Mahalanobis Residual Scoring*, MICCAI 2026, [arXiv:2606.22649](https://arxiv.org/abs/2606.22649); code [francescodisalvo05/mars](https://github.com/francescodisalvo05/mars), Apache-2.0). Then we test whether its comparison with the baselines is fair. MaRS feeds frozen ViT features into a small autoencoder and scores the reconstruction residual with a Mahalanobis distance.
+
+**Full write-up:** [`report/mars_reproduction_report.pdf`](report/mars_reproduction_report.pdf) (19 pages). Every number in it is read from the result files in `results/`.
+
+## Results in brief
+
+- **Reproduction**: all five Table 1 columns (chest X-ray covariate shift, dermatoscopy semantic shift, MIDOG covariate / near / far), 9 methods, seeds 0–2.
+  - Chest X-ray matches the paper (MaRS 94.00).
+  - Every deterministic baseline matches the paper to 0.01.
+  - MaRS is about 3 points low on dermatoscopy (56.27 vs 59.24), and no 3-seed subset of 10 seeds reaches the paper's value.
+  - Over all five columns MaRS ranks second (85.21 vs Mahalanobis++ 85.34). The paper's significance test gives p = 0.89.
+- **Contribution 1: label bug.** Upstream's chest X-ray labels are corrupted (95% one class), so MSP/ODIN/ViM are trained on near-random targets. With a corrected "any finding" label they get *worse*, and the paper's ranking holds.
+- **Contribution 2: fairness audit.** In the code, only MaRS standardises its features, and this one switch moves results by 4–11 points. With equal preprocessing, MaRS keeps a 0.3–0.9 point lead on chest X-ray but falls about 5 points behind on dermatoscopy.
+- **Contribution 3: four backbones** (ViT-S/B, DINOv3-S/B). Under equal preprocessing, the chest lead holds only with ViT, and the skin lead is gone on every backbone.
+- **Contribution 4: input-layer sweep.** MaRS gains at most 1.8 points from choosing a different layer. Mahalanobis++ at a middle layer (99.08 chest, 70.92 skin) beats MaRS at any layer.
+- **MIDOG**: the same checks with 3 seeds. No consistent MaRS lead (5 of 12 fair cells). Mahalanobis++ at layer 3 gains about 7 points. The residual-spectrum mechanism partly holds (ratio 1.75, paper 1.64).
+
+Hypotheses were committed in [`PREREGISTRATION.md`](PREREGISTRATION.md) before each set of runs: 15 predictions, of which 7 held, 3 held in part and 5 were wrong. All are reported as written. Every departure from the paper or upstream code is listed in [`DEVIATIONS.md`](DEVIATIONS.md).
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `scripts/` | Run grid (`run_grid.sh`), analyses (`contribution_analysis.py`, `residual_spectrum.py`, `midog_*`), result collection |
+| `scripts/slurm/` | One sbatch file per stage, in the order listed in Appendix A of the report |
+| `results/` | Derived tables and JSON (`results/contribution/summary.md`, `results/midog/summary.md`, `results/midog/contribution.md`) |
+| `report/` | Report builder (`build_full_report.py`) and the PDF |
+| `mars/` | Upstream clone (not vendored; commit pinned in `DEVIATIONS.md`) |
+
+## Reproducing
+
+1. Clone upstream MaRS into `mars/` at the commit in `DEVIATIONS.md` and set up its environment with `uv`.
+2. Run the sbatch stages in the order given in Appendix A of the report.
+   - The runs used one RTX 5000 Ada (32 GB) on a Slurm cluster.
+   - MIDOG data comes from the [OpenMIBOOD](https://github.com/remic-othr/OpenMIBOOD) download scripts; set `MARS_OPENMIBOOD_ROOT` to point at it.
+3. `contrib_analysis.sbatch` rebuilds every table and the PDF from the result files.
