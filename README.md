@@ -16,10 +16,11 @@ We reproduce **MaRS** (Di Salvo, Doerrich, Ledig, *MaRS: Robust OOD Detection vi
 - **Contribution 1: label bug.** Upstream's chest X-ray labels are corrupted (95% one class), so MSP/ODIN/ViM are trained on near-random targets. With a corrected "any finding" label they get *worse*, and the paper's ranking holds.
 - **Contribution 2: fairness audit.** In the code, only MaRS standardises its features, and this one switch moves results by 4–11 points. With equal preprocessing, MaRS keeps a 0.3–0.9 point lead on chest X-ray but falls about 5 points behind on dermatoscopy.
 - **Contribution 3: four backbones** (ViT-S/B, DINOv3-S/B). Under equal preprocessing, the chest lead holds only with ViT, and the skin lead is gone on every backbone.
-- **Contribution 4: input-layer sweep.** MaRS gains at most 1.8 points from choosing a different layer. Mahalanobis++ at a middle layer (99.08 chest, 70.92 skin) beats MaRS at any layer.
+- **Contribution 4: input-layer sweep.** As published, MaRS's autoencoder always rebuilds the last layer, and feeding it a middle layer gains at most 1.8 points. Mahalanobis++ at a middle layer reaches 99.08 on chest and 70.92 on skin.
+- **Contribution 5: same-layer MaRS.** With the autoencoder reading *and* rebuilding a middle layer, chosen on the other benchmarks, MaRS gains +4.8 on chest and +6–7 on MIDOG covariate and near-OOD. At each method's best layer it only ties Mahalanobis++ on chest (+0.18) and trails it elsewhere: most of the gain comes from the layer, not the residual step.
 - **MIDOG**: the same checks with 3 seeds. No consistent MaRS lead (5 of 12 fair cells). Mahalanobis++ at layer 3 gains about 7 points. The residual-spectrum mechanism partly holds (ratio 1.75, paper 1.64).
 
-Hypotheses were committed in [`PREREGISTRATION.md`](PREREGISTRATION.md) before each set of runs: 15 predictions, of which 7 held, 3 held in part and 5 were wrong. All are reported as written. Every departure from the paper or upstream code is listed in [`DEVIATIONS.md`](DEVIATIONS.md).
+Hypotheses were committed in [`PREREGISTRATION.md`](PREREGISTRATION.md) before each set of runs: 17 predictions, of which 8 held, 3 held in part and 6 were wrong. All are reported as written. Every departure from the paper or upstream code is listed in [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Use of AI assistance
 
