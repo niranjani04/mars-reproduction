@@ -4,7 +4,9 @@ Course project, *CBIO7401-001 Deep Learning in Biomedicine and Personalized Medi
 
 This project reproduces **MaRS** (Di Salvo, Doerrich, Ledig, *MaRS: Robust OOD Detection via Mahalanobis Residual Scoring*, MICCAI 2026, [arXiv:2606.22649](https://arxiv.org/abs/2606.22649); code [francescodisalvo05/mars](https://github.com/francescodisalvo05/mars), Apache-2.0). It then tests whether the paper's comparison with the baselines is fair. MaRS feeds frozen ViT features into a small autoencoder and scores the reconstruction residual with a Mahalanobis distance.
 
-**Full write-up:** [`report/mars_reproduction_report.pdf`](report/mars_reproduction_report.pdf) (19 pages). Every number in it is read from the result files in `results/`.
+**Report:** [`report/MaRS_report.pdf`](report/MaRS_report.pdf) (10 pages), the final project report.
+
+**Detailed write-up:** [`report/mars_reproduction_report.pdf`](report/mars_reproduction_report.pdf) (19 pages), with every table, check and verdict. Every number in both is read from the result files in `results/`.
 
 ## Results in brief
 
@@ -33,7 +35,7 @@ Claude Code (Anthropic) was used throughout this project to help write the analy
 | `scripts/` | Run grid (`run_grid.sh`), analyses (`contribution_analysis.py`, `residual_spectrum.py`, `midog_*`), result collection |
 | `scripts/slurm/` | One sbatch file per stage, in the order listed in Appendix A of the report |
 | `results/` | Derived tables and JSON (`results/contribution/summary.md`, `results/midog/summary.md`, `results/midog/contribution.md`) |
-| `report/` | Report builder (`build_full_report.py`) and the PDF |
+| `report/` | Final report (`MaRS_report.pdf`), detailed write-up and its builder (`build_full_report.py`), final-report figure scripts in `final/` |
 | `mars/` | Upstream clone (not vendored; commit pinned in `DEVIATIONS.md`) |
 
 ## Reproducing
