@@ -706,7 +706,7 @@ def main() -> None:
     s5, l5 = backbones(R)
     summary.update({"label_fix": s1, "norm_audit": s2, "audit_backbones": s2b, "spectrum": s3, "wilcoxon": s4,
                     "backbones": s5, "layers": s6})
-    # the full audit grid, for the PDF report: std_on is the setting actually used, not "flipped"
+    # the full audit grid: std_on is the setting actually used, not "flipped"
     s2["grid"] = [{"method": m, "benchmark": b, "cache": c,
                    "std_on": (m in ("mars", "ae")) != bool(f), "auroc_values": v}
                   for (m, b, c, f), v in grid.items() if v]

@@ -37,7 +37,6 @@ Format: date — what — why — impact.
 - 2026-11-10 — Outcome (`results/fresh_clone/comparison_290174.json`): fresh clone HEAD = pin; `diff -rq` against the working clone found no differences in tracked files; `uv sync --frozen` installed 72 packages; the run logged "Projection's ckpt not found" and retrained the AE (val MSE 0.552948, same as the original run's log). AUROC, AUPR and FPR95 are bit-identical to the existing result (AUROC 0.939170709448746). Only `latency` differs (1.18 s vs 1.43 s), a wall-clock timing field, not a metric.
 
 ## Reporting
-- 2026-11-09 — `report/progress_report.pdf` is built by `report/build_pdf.py` with `uv run --with reportlab`, a temporary overlay that leaves `uv.lock` and the project environment unchanged. Every number in it is read from `results/*.csv` and `results/*/*.json`. — reportlab is not an upstream dependency. — None on results.
 
 ## Code findings (README vs source; no code changed)
 - `src/data/dataset.py:101` flattens labels with `ds.labels.reshape(-1,)`. chestmnist is multi-label (labels shape [N,14]); medmnist `__getitem__` then returns `labels[index]` of the flattened array, i.e. the 0/1 value of disease `index % 14` of image `index // 14`. Cached chestmnist labels are therefore not per-image labels. Label-free methods (mars, ae, knn, pca_residual, ocsvm) are unaffected; label-using methods (mahalanobis, msp, odin, vim) on the chest benchmark train on these labels. Reproduced as-is (upstream behaviour); to be discussed in the report.
@@ -63,7 +62,6 @@ Format: date — what — why — impact.
 - 2026-12-10 — Slurm memory per job lowered to 24 GB (runs) / 40 GB (extraction) after submission, so two jobs can run at once under the per-user QOS. — Cluster limit. — None on results.
 - 2026-12-10 — **Backbones (Experiment 5).** Extraction for `vit_b16`, `dinov3_s16`, `dinov3_b16` uses upstream `create_db.py` via `extract_all.sbatch` with `FORCE=1` (skips the 2 h throughput gate, which was calibrated for vit_s16). — Deadline. — None on results.
 - 2026-12-10 — `dinov3_b16` ChestMNIST pre-norm extraction hit CUDA out-of-memory (job 364514): `extract_all.sbatch` runs three extractions in parallel on one GPU, and the B-scale DINOv3 model does not fit three times. Re-extracted alone with `scripts/slurm/extract_one.sbatch` (job 364678); `contrib_backbone_runs` for dinov3_b16 rewired to depend on it. — GPU memory. — None on results (same `create_db.py`, same arguments).
-- 2026-12-10 — `report/build_full_report.py` Part II now filters `results.csv`/`runs.csv` to the paper-protocol cache (MaRS pre-norm, others post-norm, ViT-S/16). — The contribution added other caches and backbones to these files; without the filter Part II picked an arbitrary row per (method, benchmark). — Fixes the report; no result changed.
 
 ## MIDOG (added 2026-12-11; jobs 365294, 365295, 365296)
 - Descoped in November (20 Nov cut-off), reinstated on 11 Dec after the contribution was done. Not pre-registered; it is a reproduction of the paper protocol, not a contribution experiment.

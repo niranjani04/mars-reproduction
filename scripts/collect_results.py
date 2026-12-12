@@ -202,26 +202,6 @@ def main() -> None:
     (results_dir / "results.md").write_text(md)
     print(f"{len(runs)} runs -> {results_dir/'results.csv'}, {results_dir/'results.md'}")
 
-    # Refresh the generated blocks of the progress report from the same markdown.
-    report = REPO / "report" / "progress_report.md"
-    if report.exists():
-        results_part, extraction_part = md.split("## Embedding extraction", 1)
-        results_body = results_part.split("\n", 2)[2].strip()  # drop the "# Results" heading
-        text = report.read_text()
-        text = replace_block(text, "results", results_body)
-        text = replace_block(text, "extraction", extraction_part.strip())
-        report.write_text(text)
-        print(f"refreshed generated blocks in {report}")
-
-
-def replace_block(text: str, name: str, body: str) -> str:
-    begin, end = f"<!-- BEGIN generated: {name} -->", f"<!-- END generated: {name} -->"
-    if begin not in text or end not in text:
-        return text
-    head, rest = text.split(begin, 1)
-    _, tail = rest.split(end, 1)
-    return f"{head}{begin}\n{body}\n{end}{tail}"
-
 
 if __name__ == "__main__":
     main()
