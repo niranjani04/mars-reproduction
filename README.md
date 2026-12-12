@@ -2,7 +2,7 @@
 
 Course project, *CBIO7401-001 Deep Learning in Biomedicine and Personalized Medicine* by Prof. Imran Razaak (MBZUAI, Fall 2026).
 
-We reproduce **MaRS** (Di Salvo, Doerrich, Ledig, *MaRS: Robust OOD Detection via Mahalanobis Residual Scoring*, MICCAI 2026, [arXiv:2606.22649](https://arxiv.org/abs/2606.22649); code [francescodisalvo05/mars](https://github.com/francescodisalvo05/mars), Apache-2.0). Then we test whether its comparison with the baselines is fair. MaRS feeds frozen ViT features into a small autoencoder and scores the reconstruction residual with a Mahalanobis distance.
+This project reproduces **MaRS** (Di Salvo, Doerrich, Ledig, *MaRS: Robust OOD Detection via Mahalanobis Residual Scoring*, MICCAI 2026, [arXiv:2606.22649](https://arxiv.org/abs/2606.22649); code [francescodisalvo05/mars](https://github.com/francescodisalvo05/mars), Apache-2.0). It then tests whether the paper's comparison with the baselines is fair. MaRS feeds frozen ViT features into a small autoencoder and scores the reconstruction residual with a Mahalanobis distance.
 
 **Full write-up:** [`report/mars_reproduction_report.pdf`](report/mars_reproduction_report.pdf) (19 pages). Every number in it is read from the result files in `results/`.
 
