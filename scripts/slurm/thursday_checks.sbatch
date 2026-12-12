@@ -12,8 +12,8 @@
 #SBATCH --output=logs/%x_%j.log
 
 set -uo pipefail
-REPO=$HOME/mars-repro
-UV=$HOME/.local/bin/uv
+REPO=${REPO:-$HOME/mars-repro}
+UV=${UV:-$HOME/.local/bin/uv}
 G=$REPO/scripts/run_grid.sh
 echo "host=$(hostname) job=$SLURM_JOB_ID start=$(date -Is)"
 

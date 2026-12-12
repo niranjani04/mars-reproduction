@@ -59,6 +59,8 @@ def load_runs(output_root: Path) -> list[dict]:
     for res in sorted(output_root.rglob("test-*_seed-*.json")):
         if res.name.endswith("_manifest.json"):
             continue
+        if any(part.endswith("_samelayer") for part in res.parts):
+            continue  # Experiment 7 runs: summarised by samelayer_analysis.py, not part of these tables
         man = res.with_name(res.name.replace(".json", "_manifest.json"))
         if not man.exists():
             print(f"warning: no manifest for {res}, skipped")

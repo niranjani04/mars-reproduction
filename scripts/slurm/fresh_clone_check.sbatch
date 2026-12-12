@@ -11,9 +11,9 @@
 #SBATCH --output=logs/%x_%j.log
 
 set -uo pipefail
-REPO=$HOME/mars-repro
+REPO=${REPO:-$HOME/mars-repro}
 ASSETS=$MARS_ASSETS
-UV=$HOME/.local/bin/uv
+UV=${UV:-$HOME/.local/bin/uv}
 PIN=2a755d1d727ca1028de66c4268594b2fae17adfd
 WORK=$ASSETS/scratch/fresh_clone_${SLURM_JOB_ID}
 OUTDIR=$REPO/results/fresh_clone

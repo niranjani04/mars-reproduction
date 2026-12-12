@@ -11,7 +11,7 @@
 #SBATCH --output=logs/%x_%j.log
 
 set -uo pipefail
-REPO=$HOME/mars-repro
+REPO=${REPO:-$HOME/mars-repro}
 G=$REPO/scripts/run_grid.sh
 BB=${BACKBONE:-vit_s16}   # added 11 Dec: same audit for other backbones (exploratory, not pre-registered)
 echo "host=$(hostname) job=$SLURM_JOB_ID backbone=$BB start=$(date -Is) commit=$(git -C $REPO rev-parse --short HEAD)"

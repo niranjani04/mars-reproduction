@@ -10,8 +10,8 @@
 #SBATCH --output=logs/%x_%j.log
 set -uo pipefail
 ASSETS=$MARS_ASSETS
-REPO=$HOME/mars-repro
-UV=$HOME/.local/bin/uv
+REPO=${REPO:-$HOME/mars-repro}
+UV=${UV:-$HOME/.local/bin/uv}
 export MARS_OPENMIBOOD_ROOT=$ASSETS/OpenMIBOOD/data
 BB=vit_s16
 SPLITS="1b 1c 2 3 4 5 6a 6b 7 ccagt fnac2019"

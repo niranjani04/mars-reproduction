@@ -8,7 +8,7 @@
 #SBATCH --time=10:00:00
 #SBATCH --output=logs/%x_%j.log
 set -uo pipefail
-REPO=$HOME/mars-repro
+REPO=${REPO:-$HOME/mars-repro}
 G=$REPO/scripts/run_grid.sh
 echo "host=$(hostname) job=$SLURM_JOB_ID start=$(date -Is) commit=$(git -C $REPO rev-parse --short HEAD)"
 for L in 11 10 9 8 7 6 5 4 3 2 1 0; do

@@ -9,7 +9,7 @@
 #SBATCH --output=logs/%x_%j.log
 set -uo pipefail
 ASSETS=$MARS_ASSETS
-REPO=$HOME/mars-repro; G=$REPO/scripts/run_grid.sh; UV=$HOME/.local/bin/uv
+REPO=${REPO:-$HOME/mars-repro}; G=$REPO/scripts/run_grid.sh; UV=${UV:-$HOME/.local/bin/uv}
 export MARS_OPENMIBOOD_ROOT=$ASSETS/OpenMIBOOD/data
 B="midog_1b midog_1c midog_2 midog_3 midog_4 midog_5 midog_6a midog_6b midog_7 midog_ccagt midog_fnac2019"
 echo "host=$(hostname) job=$SLURM_JOB_ID start=$(date -Is) commit=$(git -C $REPO rev-parse --short HEAD)"

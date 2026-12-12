@@ -10,8 +10,8 @@
 #SBATCH --output=logs/%x_%j.log
 set -uo pipefail
 ASSETS=$MARS_ASSETS
-REPO=$HOME/mars-repro
-UV=$HOME/.local/bin/uv
+REPO=${REPO:-$HOME/mars-repro}
+UV=${UV:-$HOME/.local/bin/uv}
 : "${BACKBONE:?}" "${DS:?}" "${CACHE:?}"
 flag=""; [[ "$CACHE" == "postnorm" ]] && flag="--post_norm_last"
 echo "host=$(hostname) job=$SLURM_JOB_ID start=$(date -Is) backbone=$BACKBONE ds=$DS cache=$CACHE"

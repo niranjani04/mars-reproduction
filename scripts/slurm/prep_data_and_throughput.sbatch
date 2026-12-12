@@ -10,8 +10,8 @@
 
 set -euo pipefail
 ASSETS=$MARS_ASSETS
-REPO=$HOME/mars-repro
-UV=$HOME/.local/bin/uv
+REPO=${REPO:-$HOME/mars-repro}
+UV=${UV:-$HOME/.local/bin/uv}
 
 echo "host=$(hostname) job=$SLURM_JOB_ID start=$(date -Is)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader

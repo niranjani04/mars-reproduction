@@ -38,11 +38,36 @@ Claude Code (Anthropic) was used throughout this project to help write the analy
 
 ## Reproducing
 
-1. Clone upstream MaRS into `mars/` at the commit in `DEVIATIONS.md` and set up its environment with `uv`.
-2. Run the sbatch stages in the order given in Appendix A of the report.
-   - The runs used one RTX 5000 Ada (32 GB) on a Slurm cluster.
-   - MIDOG data comes from the [OpenMIBOOD](https://github.com/remic-othr/OpenMIBOOD) download scripts; set `MARS_OPENMIBOOD_ROOT` to point at it.
-3. `contrib_analysis.sbatch` rebuilds every table and the PDF from the result files.
+### A. Regenerate every table from the committed run results (no GPU, minutes)
+
+`results/run_outputs.tar.gz` (1.6 MB) holds the result JSON, manifest and log of every run (7,270 result/manifest files, 3,643 logs; model weights are not included). From the repo root, with the upstream environment set up (step B1):
+
+```bash
+mkdir -p /tmp/mars-runs && tar -xzf results/run_outputs.tar.gz -C /tmp/mars-runs
+export MARS_ASSETS=/tmp/mars-runs
+cd mars
+uv run python ../scripts/collect_results.py                     # reproduction tables (results/results.md, runs.csv)
+uv run --with matplotlib python ../scripts/contribution_analysis.py --logs /tmp/mars-runs/logs/runs   # Experiments 1-6
+uv run python ../scripts/samelayer_analysis.py                  # Experiment 7
+uv run python ../scripts/midog_analysis.py                      # MIDOG columns of Table 1
+uv run python ../scripts/midog_contrib_analysis.py              # MIDOG contribution
+```
+
+Regenerating from the archive alone reproduces `runs.csv`, `results/contribution/summary.md`, `label_fix.csv`, `samelayer.md` and both MIDOG summaries exactly (checked 12 Dec 2026). The residual-spectrum analysis retrains autoencoders and needs the cached features (B3); its outputs are committed in `results/residual_spectrum*/`.
+
+### B. Re-run everything from the public data (GPU)
+
+1. Clone upstream MaRS into `mars/` at the commit in `DEVIATIONS.md` (`2a755d1`) and run `uv sync --frozen` there.
+2. Set `export MARS_ASSETS=/path/to/mars-assets` (data, cached features, outputs; about 70 GB without MIDOG). Clone this repo to `~/mars-repro`, or `export REPO=/path/to/repo`; `UV` can point at another `uv` binary. Submit every job from the repo root.
+3. Data and features: `prep_data_and_throughput.sbatch` (MedMNIST download), `extract_all.sbatch` (pre- and post-norm caches; `BACKBONE=` for ViT-B and DINOv3, `extract_one.sbatch` for a single cache).
+4. Reproduction: `benchmarks.sbatch`, then `thursday_checks.sbatch` (ten-seed study, label check) and `fresh_clone_check.sbatch`.
+5. Contribution (see `PREREGISTRATION.md`): `contrib_labelfix.sbatch`, `contrib_normaudit.sbatch`, `contrib_backbone_runs.sbatch`, `contrib_layersweep.sbatch`, `contrib_samelayer.sbatch` (same-layer MaRS through `scripts/main_samelayer.py`; upstream is unchanged).
+6. MIDOG: get the data with the [OpenMIBOOD](https://github.com/remic-othr/OpenMIBOOD) scripts and set `MARS_OPENMIBOOD_ROOT`; then `midog_prepare.sbatch`, `midog_run.sbatch`, `midog_contrib_a.sbatch` and `midog_contrib_b.sbatch`.
+7. Analysis: `contrib_analysis.sbatch` (residual spectrum, all contribution tables and figures, the PDF; `SKIP_SPECTRUM=1` skips retraining), `midog_analysis.sbatch`, `midog_contrib_analysis.sbatch`, and `samelayer_analysis.py` as in A.
+
+The runs used one RTX 5000 Ada (32 GB). To refresh the archive after new runs: `python scripts/pack_run_outputs.py` (replaces machine paths and host names).
+
+**Final report figures.** Figures 1 and 3 of the final report are drawn by `report/final/fig1_reproduced_vs_published.py` and `report/final/fig3_same_layer.py` (values copied from `results/results.md` and `results/contribution/samelayer.md`); Figure 2 is `results/contribution/fig_label_fix.png`.
 
 **Paths.** Scripts read the data/output location from the `MARS_ASSETS` environment variable (e.g. `export MARS_ASSETS=/path/to/mars-assets`), and Slurm logs go to `logs/` under the directory you submit from (the repo root). Paths in the committed result files are written as `$MARS_ASSETS/...` and `$HOME/...`.
 

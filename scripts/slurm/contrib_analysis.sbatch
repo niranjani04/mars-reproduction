@@ -9,8 +9,8 @@
 #SBATCH --output=logs/%x_%j.log
 
 set -uo pipefail
-REPO=$HOME/mars-repro
-UV=$HOME/.local/bin/uv
+REPO=${REPO:-$HOME/mars-repro}
+UV=${UV:-$HOME/.local/bin/uv}
 SKIP_SPECTRUM=${SKIP_SPECTRUM:-0}
 echo "host=$(hostname) job=$SLURM_JOB_ID start=$(date -Is) commit=$(git -C $REPO rev-parse --short HEAD)"
 cd "$REPO/mars"

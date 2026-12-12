@@ -13,8 +13,8 @@
 
 set -uo pipefail
 ASSETS=$MARS_ASSETS
-REPO=$HOME/mars-repro
-UV=$HOME/.local/bin/uv
+REPO=${REPO:-$HOME/mars-repro}
+UV=${UV:-$HOME/.local/bin/uv}
 BACKBONE=${BACKBONE:-vit_s16}
 FORCE=${FORCE:-0}   # FORCE=1 skips the 2 h gate (only after an explicit go-ahead)
 REC_DIR=$REPO/results/extraction

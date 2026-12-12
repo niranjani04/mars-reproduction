@@ -10,7 +10,7 @@
 #SBATCH --output=logs/%x_%j.log
 
 set -uo pipefail
-G=$HOME/mars-repro/scripts/run_grid.sh
+G=${REPO:-$HOME/mars-repro}/scripts/run_grid.sh
 echo "host=$(hostname) job=$SLURM_JOB_ID start=$(date -Is)"
 
 bash $G --caches prenorm  --methods "mars"
